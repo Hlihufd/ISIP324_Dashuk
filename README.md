@@ -1,42 +1,123 @@
-# ISIP324_DASUK
+# C# / .NET Portfolio
 
-Учебные проекты и лабораторные работы по C# / .NET и базам данных.
-**Автор:** Дашук Егор Максимович, группа ИСиП-324.
+Egor Dashuk · Junior .NET Developer
 
-## Содержание
+A collection of personal and academic projects developed using C# and .NET.
 
-| Работа | Описание | Стек |
-|--------|----------|------|
-| [ПР7. Маркетплейс](./PR7_Marketplace) | Консольный маркетплейс GMWOG, БД в 3НФ | C#, SQL Server |
-| [ПР8. Конфигуратор автомобиля](./PR8_CarConfigurator) | 5 шагов-страниц, расчёт кредита, заявка | C#, WPF |
-| [ПР9. Онлайн-магазин](./PR9_OnlineStore) | Страница товаров, корзина | C#, WPF, EF, SQL Server |
-| [ПР10. Кинотеатр](./PR10_Cinema) | Фильмы, сеансы, выбор мест, билеты, личная страница | C#, WPF, EF, SQL Server |
-| [ЛР2–5. ТРиЗБД](./TRiZBD) | Книжный магазин (вариант 4): ER-диаграмма, DDL, импорт данных | MS SQL Server |
-| [ПЗ12. 1С](./PZ12_1C) | Справочники «Сотрудники» и «Дети», регистр «ОкладыСотрудников» | 1С |
+The repository demonstrates my experience with object-oriented programming, desktop application development, database integration and software design.
 
-## Скриншоты
+⸻
 
-![Кинотеатр](./PR10_Cinema/docs/main.png)
-![Онлайн-магазин](./PR9_OnlineStore/docs/main.png)
+Projects
 
-## Как запустить проекты с БД
+Featured Projects
 
-1. Установить Visual Studio 2022 с workload «.NET desktop development» и SQL Server + SSMS.
-2. Клонировать репозиторий:
-   ```bash
-   git clone https://github.com/Hlihufd/ISIP324_DASUK.git
-   ```
-3. Выполнить SQL-скрипт из папки `Database/` нужного проекта в SSMS.
-4. В `App.config` указать свою строку подключения (`Server=YOUR_SERVER;Database=...`).
-5. Открыть `.sln` и запустить проект.
+Projects demonstrating my practical development experience.
 
-## Чему я здесь научился
+01. Car Configurator
 
-- WPF: страницы, навигация, привязка данных
-- Entity Framework и работа с SQL Server
-- Проектирование БД: нормализация, ER-диаграммы, DDL
-- Основы 1С: справочники и регистры сведений
+C# · WPF · MVVM
 
-## Контакты
+Desktop application for configuring a car through a multi-step interface.
 
-Telegram: @Hlihyfd · GitHub: [@Hlihufd](https://github.com/Hlihufd)
+* Multi-step configuration process
+* Vehicle price calculation
+* Credit calculation
+* Input validation
+
+View source code
+
+⸻
+
+02. Online Shop
+
+C# · WPF · Entity Framework · SQL Server
+
+Desktop shopping application with database integration.
+
+* Product catalog
+* Shopping cart
+* Order processing
+* Database interaction through Entity Framework
+
+View source code
+
+⸻
+
+03. Cinema Booking
+
+C# · WPF · Entity Framework · SQL Server
+
+Desktop application for browsing movies and booking cinema tickets.
+
+* Movie catalog
+* User authentication
+* Session and seat selection
+* Ticket purchasing
+
+View source code
+
+⸻
+
+04. Marketplace
+
+C# · Entity Framework · SQL Server
+
+Console marketplace application with user roles and database integration.
+
+* User registration and authentication
+* Product catalog
+* Shopping cart
+* Order management
+* Database design and normalization
+
+View source code
+
+⸻
+
+05. Roguelike
+
+C# · OOP
+
+A game project focused on object-oriented programming and game mechanics.
+
+* Object-oriented design
+* Game entities and items
+* Random number generation
+* Random events
+
+View source code
+
+⸻
+
+Academic Coursework
+
+This section contains university practical assignments and laboratory work.
+
+Branch	Description
+PR1	Practical assignment 1
+PR2	Practical assignment 2
+PR3	Practical assignment 3
+PR4	Practical assignment 4
+PR5	Practical assignment 5
+
+⸻
+
+Technologies
+
+* Programming: C#
+* Frameworks: .NET, WPF, Entity Framework
+* Databases: Microsoft SQL Server, PostgreSQL, MySQL
+* Development tools: Visual Studio, Git, GitHub
+
+⸻
+
+About
+
+I’m a third-year student studying Information Systems and Programming.
+
+My current goal is to develop into a .NET Backend Developer, deepen my knowledge of C#, ASP.NET Core, databases and software architecture.
+
+Contact:
+gmail: gggr7453@gmail.com
+Telegram: @Hlihyfd
