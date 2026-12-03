@@ -1,13 +1,15 @@
-﻿using System;
+﻿using OnlineShopWinApp;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OnlineShopWinApp
+namespace PCBuilder
 {
     public static class DB
     {
-        public static CinemaDBEntities Context = new CinemaDBEntities();
+        public static PCBuilderDBEntities Context = new PCBuilderDBEntities();
+        
     }
 }

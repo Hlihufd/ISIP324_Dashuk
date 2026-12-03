@@ -4,16 +4,69 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="03b89d18aebc4b3db4cc363b7be3978a" Name="Diagram1">
-        <EntityTypeShape EntityType="CinemaDBModel.Hall" Width="1.5" PointX="0.75" PointY="1.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="CinemaDBModel.Movy" Width="1.5" PointX="0.75" PointY="4.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="CinemaDBModel.Session" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
-        <EntityTypeShape EntityType="CinemaDBModel.Ticket" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
-        <EntityTypeShape EntityType="CinemaDBModel.User" Width="1.5" PointX="3" PointY="5.125" IsExpanded="true" />
-        <AssociationConnector Association="CinemaDBModel.FK__Sessions__HallId__52593CB8" ManuallyRouted="false" />
-        <AssociationConnector Association="CinemaDBModel.FK__Sessions__MovieI__5165187F" ManuallyRouted="false" />
-        <AssociationConnector Association="CinemaDBModel.FK__Tickets__Session__571DF1D5" ManuallyRouted="false" />
-        <AssociationConnector Association="CinemaDBModel.FK__Tickets__UserId__5629CD9C" ManuallyRouted="false" />
+      <Diagram DiagramId="896fe86a7e644e4aa05ce6b362ac3518" Name="Diagram1">
+        <EntityTypeShape EntityType="PCBuilderDBModel.assembly_" Width="1.5" PointX="6" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.basepart_" Width="1.5" PointX="3" PointY="15.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.boardformfactorcase_" Width="1.5" PointX="13.5" PointY="17.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.case_" Width="1.5" PointX="5.25" PointY="16.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.casesize_" Width="1.5" PointX="3" PointY="21.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.certificate_" Width="1.5" PointX="6" PointY="30.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.cpu_" Width="1.5" PointX="8.25" PointY="16.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.fandimension_" Width="1.5" PointX="9" PointY="24.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.formfactor_" Width="1.5" PointX="11.25" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.gpu_" Width="1.5" PointX="5.25" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.gpuinterface_" Width="1.5" PointX="3" PointY="13.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.hdd_" Width="1.5" PointX="13.5" PointY="20.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.igpu_" Width="1.5" PointX="6" PointY="24.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.manufacturer_" Width="1.5" PointX="0.75" PointY="17.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.memorytype_" Width="1.5" PointX="9" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.motherboard_" Width="1.5" PointX="5.25" PointY="20.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.partassembly_" Width="1.5" PointX="8.25" PointY="13.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.parttype_" Width="1.5" PointX="0.75" PointY="14.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.powersupply_" Width="1.5" PointX="8.25" PointY="20.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.processorcooler_" Width="1.5" PointX="11.25" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.ram_" Width="1.5" PointX="11.25" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.socket_" Width="1.5" PointX="6" PointY="27.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.socketprocessorcooler_" Width="1.5" PointX="13.5" PointY="14.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.ssd_" Width="1.5" PointX="13.5" PointY="22.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.storagedevice_" Width="1.5" PointX="11.25" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.storagedeviceinterface_" Width="1.5" PointX="9" PointY="27.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.storagedevicetype_" Width="1.5" PointX="9" PointY="29.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.videoconnector_" Width="1.5" PointX="5.25" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PCBuilderDBModel.videoconnectorgpu_" Width="1.5" PointX="7.5" PointY="10.125" IsExpanded="true" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_partassembly__assembly_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_basepart__manufacturer_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_basepart__parttype_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_case__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_cpu__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_gpu__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_motherboard__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_partassembly__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_powersupply__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_processorcooler__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_ram__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_storagedevice__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_boardformfactorcase__case_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_boardformfactorcase__formfactor_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_case__casesize_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_powersupply__certificate_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_cpu__igpu_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_cpu__socket_1" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_powersupply__fandimension_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_processorcooler__fandimension_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_motherboard__formfactor_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_gpu__gpuinterface_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_videoconnectorgpu__gpu_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_hdd__storagedevice_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_motherboard__memorytype_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_ram__memorytype_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_motherboard__socket_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_socketprocessorcooler__processorcooler_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_socketprocessorcooler__socket_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_ssd__storagedevice_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_storagedevice__storagedeviceinterface_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_storagedevice__storagedevicetype_" ManuallyRouted="false" />
+        <AssociationConnector Association="PCBuilderDBModel.FK_videoconnectorgpu__videoconnector_" ManuallyRouted="false" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
