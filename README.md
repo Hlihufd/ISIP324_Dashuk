@@ -1,142 +1,64 @@
-# C# / .NET Portfolio
+PC Builder
 
-**Egor Dashuk** · Junior .NET Developer
+A desktop application for building custom PC configurations, selecting hardware components, checking compatibility, and calculating the total cost of a computer.
 
-Welcome to my software development portfolio.
+Features
 
-This repository contains my C# and .NET projects, demonstrating practical experience with object-oriented programming, desktop application development, database integration and software design.
+* Component Selection — choose PC components, including processors, motherboards, graphics cards, RAM, CPU coolers, cases, and power supplies.
+* Component Search — search for hardware by name.
+* Manufacturer Filtering — filter components by manufacturer.
+* PC Configuration — view all selected components, their specifications, and individual prices.
+* Total Price Calculation — automatically calculate the total cost of the selected configuration.
+* Compatibility Validation — check whether selected hardware components are compatible.
+* Build Management — save configurations with a custom name and author.
+* Saved Builds — browse previously saved PC configurations.
 
-The main applications are maintained in separate Git branches. Each project has its own source code and documentation.
+Hardware Compatibility Checks
 
----
+The application validates the following compatibility requirements:
 
-# Featured Projects
+* CPU, motherboard, and CPU cooler socket compatibility.
+* Motherboard form factor and PC case compatibility.
+* Motherboard memory type and RAM compatibility.
+* Power supply capacity and graphics card power requirements.
 
-## 1. Car Configurator
+Technologies
 
-**Technologies:** C#, WPF, MVVM
+* C#
+* WPF
+* .NET
+* Entity Framework
+* Microsoft SQL Server
+* SQL Server Management Studio
 
-A desktop application for configuring a vehicle through a multi-step interface.
+Architecture and Implementation
 
-**Key Features:**
-- Multi-step vehicle configuration
-- Selection of vehicle options
-- Vehicle price calculation
-- Credit calculation
-- Input validation
+* Partial classes for extending Entity Framework-generated models.
+* Database-driven hardware catalog.
+* Entity Framework for database access.
+* Dynamic PC configuration and price calculation.
+* Hardware compatibility validation.
 
-**Repository:** [Car Configurator](https://github.com/Hlihufd/ISIP324_Dashuk/tree/car-configurator-wpf)
+Screenshots
 
----
+Screenshots of the application will be added here.
 
-## 2. Online Shop
+Getting Started
 
-**Technologies:** C#, WPF, Entity Framework, SQL Server
+1. Clone the repository.
+2. Open the solution in Visual Studio.
+3. Configure the Microsoft SQL Server connection string.
+4. Create or restore the required database.
+5. Apply the database configuration required by the project.
+6. Build and run the application.
 
-A desktop shopping application with database integration.
+Project Structure
 
-**Key Features:**
-- Product catalog
-- Shopping cart
-- Order processing
-- Database interaction through Entity Framework
+The project contains the desktop application, database-related components, and the logic responsible for PC configuration and hardware compatibility validation.
 
-**Repository:** [Online Shop](https://github.com/Hlihufd/ISIP324_Dashuk/tree/online-shop-wpf)
+⸻
 
----
-
-## 3. Cinema Booking
-
-**Technologies:** C#, WPF, Entity Framework, SQL Server
-
-A desktop application for browsing movies and booking cinema tickets.
-
-**Key Features:**
-- Movie catalog
-- User authentication
-- Cinema session selection
-- Seat selection
-- Ticket purchasing
-
-**Repository:** [Cinema Booking](https://github.com/Hlihufd/ISIP324_Dashuk/tree/cinema-wpf)
-
----
-
-## 4. Marketplace
-
-**Technologies:** C#, Entity Framework 6, SQL Server
-
-A console marketplace application with user authentication and database integration.
-
-**Key Features:**
-- User registration and authentication
-- Product catalog
-- Shopping cart
-- Order management
-- Pickup point functionality
-- Database normalization
-
-**Repository:** [Marketplace](https://github.com/Hlihufd/ISIP324_Dashuk/tree/PRak7)
-
----
-
-## 5. Roguelike
-
-**Technologies:** C#, Object-Oriented Programming
-
-A game project focused on object-oriented programming and gameplay mechanics.
-
-**Key Features:**
-- Game entities and items
-- Random events
-- Random number generation
-- Reusable helper methods
-
-**Repository:** [Roguelike](https://github.com/Hlihufd/ISIP324_Dashuk/tree/PR6)
-
----
-
-# Academic Coursework
-
-This repository also contains university practical assignments and laboratory work.
-
-| Branch | Category |
-|---|---|
-| PR1 | Academic coursework |
-| PR2 | Academic coursework |
-| PR3 | Academic coursework |
-| PR4 | Academic coursework |
-| PR5 | Academic coursework |
-
-These assignments are kept separate from the featured applications.
-
----
-
-# Technologies
-
-| Category | Technologies |
-|---|---|
-| Programming Language | C# |
-| Platform | .NET |
-| Desktop Development | WPF |
-| ORM | Entity Framework |
-| Databases | Microsoft SQL Server, PostgreSQL, MySQL |
-| Tools | Visual Studio, Git, GitHub |
-
----
-
-# About Me
-
-I'm a third-year Information Systems and Programming student at the Financial University under the Government of the Russian Federation.
-
-I am currently developing my skills in C#, .NET, database design and backend development.
-
-My professional goal is to become a .NET Backend Developer and gain practical experience in building reliable applications.
-
----
-
-# Contact
-
-- **GitHub:** [Hlihufd](https://github.com/Hlihufd)
-- **Telegram:** [@Hlihyfd](https://t.me/Hlihyfd)
-- **Email:** [gggr7453@gmail.com](mailto:gggr7453@gmail.com)
+Project: PC Builder
+Platform: Windows Desktop
+Framework: .NET
+Database: Microsoft SQL Server
