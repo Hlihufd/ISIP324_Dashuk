@@ -11,5 +11,14 @@ namespace PCBuilder
             InitializeComponent();
         }
 
+        private void UserBuildsBtn_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void SelectedСomponentsBtn_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

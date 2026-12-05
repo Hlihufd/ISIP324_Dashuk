@@ -7,6 +7,44 @@
         mc:Ignorable="d"
         Title="" Height="600" Width="900">
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Menu>
+            <Button x:Name="UserBuildsBtn"  Content ="Пользовательские Сборки" Click="UserBuildsBtn_Click">
+                <Button.Background>
+                    <SolidColorBrush Color="#FF426B35" Opacity="0.5"/>
+                </Button.Background>
+            </Button>
+
+            <Button x:Name="SelectedСomponentsBtn"  Content ="Выбранные компоненты" Click="SelectedСomponentsBtn_Click">
+                <Button.Background>
+                    <SolidColorBrush Color="#FF426B35" Opacity="0.5"/>
+                </Button.Background>
+            </Button>
+
+            <TextBox x:Name="SearchBox" Text="🔍Введите название..."/>
+
+            <StackPanel Orientation="Horizontal">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="Выбор Производителя"/>
+                    <ComboBox x:Name="SortBoxManufacturer">
+                        <ComboBoxItem Content="AMD"/>
+                        <ComboBoxItem Content="Intel"/>
+                    </ComboBox>
+                </StackPanel>
+                <TextBlock Text="|" />
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="Тип комплектующего"/>
+                    <ComboBox x:Name="SortBoxType" Cursor="">
+                        <ComboBoxItem Content=""/>
+                        <ComboBoxItem Content="CPU"/>
+                        <ComboBoxItem Content="GPU"/>
+                    </ComboBox>
+                </StackPanel>
+            </StackPanel>
+        </Menu>
     </Grid>
 </Window>
