@@ -2,11 +2,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 
 namespace PCBuilder
 {
     public partial class MainWindow : Window
     {
+        private const string Placeholder = "🔍Введите название...";
         private readonly PCBuilderDBEntities db = new PCBuilderDBEntities();
         public List<manufacturer_> Manufacturers { get; set; }
         public List<parttype_> PartTypes { get; set; }
@@ -41,14 +43,42 @@ namespace PCBuilder
         private void UpdateList()
         {
             if (!IsLoaded) return;
+
             var query = db.basepart_.AsQueryable();
+            string text = SearchBox.Text.Trim();
+
             if (SortBoxManufacturer.SelectedValue is int m && m != 0)
                 query = query.Where(x => x.manufacturerid == m);
+
             if (SortBoxType.SelectedValue is int t && t !=0)
                 query = query.Where(x => x.parttypeid == t);
+
+            if(!string.IsNullOrEmpty(text) && text != Placeholder)
+                query = query.Where(p => p.name.Contains(text));
             PartList.ItemsSource = query.ToList();
         }
 
-      
+        private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            UpdateList();
+        }
+
+        private void SearchBox_GotFocus(object sender, RoutedEventArgs e)
+        {
+            if(SearchBox.Text == Placeholder)
+            {
+                SearchBox.Text = "";
+                SearchBox.Foreground = (Brush)FindResource("TextColor");
+            }
+        }
+
+        private void SearchBox_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrEmpty(SearchBox.Text))
+            { 
+                SearchBox.Text = Placeholder;
+                SearchBox.Foreground = (Brush)FindResource("SecondaryTextColor");
+            }
+        }
     }
 }

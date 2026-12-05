@@ -24,8 +24,8 @@
                     <SolidColorBrush Color="#FF426B35" Opacity="0.5"/>
                 </Button.Background>
             </Button>
+            <TextBox x:Name="SearchBox" Text="🔍Введите название..." TextChanged="SearchBox_TextChanged" GotFocus="SearchBox_GotFocus" LostFocus="SearchBox_LostFocus" MinWidth ="120"/>
 
-            <TextBox x:Name="SearchBox" Text="🔍Введите название..."/>
 
             <StackPanel Orientation="Horizontal">
                 <StackPanel Orientation="Vertical">
