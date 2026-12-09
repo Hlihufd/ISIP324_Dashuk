@@ -64,9 +64,15 @@
                         <Image Source="{Binding image}" Width="140" Stretch="Uniform"/>
                         <TextBlock Text="{Binding name}" TextWrapping="Wrap" FontWeight="SemiBold" Foreground="{StaticResource PrimaryGreenColor}"/>
                         <TextBlock Text="{Binding price, StringFormat={}{0:N0} руб}" Foreground="{StaticResource PrimaryGreenColor}"/>
+                        <Button x:Name="AddBtn" Content="Добавить" Click="AddBtn_Click" >
+                            <Button.Background>
+                                <SolidColorBrush Color="#A8C393" Opacity="0.5" />
+                            </Button.Background>
+                        </Button>
                     </StackPanel>
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
+        <Frame x:Name="MainFrame" Grid.Row="1" Margin="5" Padding="5" NavigationUIVisibility="Hidden" Visibility="Collapsed"/>
     </Grid>
 </Window>

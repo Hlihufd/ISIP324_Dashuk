@@ -3,6 +3,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Navigation;
 
 namespace PCBuilder
 {
@@ -31,6 +32,8 @@ namespace PCBuilder
 
         private void SelectedСomponentsBtn_Click(object sender, RoutedEventArgs e)
         {
+            MainFrame.Visibility = Visibility.Visible;
+            MainFrame.Navigate(new Pages.ComponentsPage());
 
         }
 
@@ -79,6 +82,11 @@ namespace PCBuilder
                 SearchBox.Text = Placeholder;
                 SearchBox.Foreground = (Brush)FindResource("SecondaryTextColor");
             }
+        }
+
+        private void AddBtn_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }
