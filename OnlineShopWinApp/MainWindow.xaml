@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PCBuilder"
         mc:Ignorable="d"
-        Title="" Height="600" Width="900">
+        Title="Собери сам" Height="600" Width="900" Loaded="Window_Loaded">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -13,6 +13,12 @@
         </Grid.RowDefinitions>
 
         <Menu>
+            <Button x:Name="CatalogBtn"  Content ="Каталог" Click="CatalogBtn_Click">
+                <Button.Background>
+                    <SolidColorBrush Color="#FF426B35" Opacity="0.5"/>
+                </Button.Background>
+            </Button>
+
             <Button x:Name="UserBuildsBtn"  Content ="Пользовательские Сборки" Click="UserBuildsBtn_Click">
                 <Button.Background>
                     <SolidColorBrush Color="#FF426B35" Opacity="0.5"/>
@@ -36,8 +42,8 @@
                                 SelectedValuePath="id"
                                 SelectedValue="{Binding SelectedManufacturerId}"
                                 SelectionChanged="SortBoxManufacturer_SelectionChanged"/>
-                                
-                    
+
+
                 </StackPanel>
                 <TextBlock Text="|" />
                 <StackPanel Orientation="Vertical" Cursor="">
@@ -47,7 +53,7 @@
                               SelectedValuePath="id"
                               SelectedValue="{Binding SelectedTypesID}" Cursor="Hand"
                               SelectionChanged="SortBoxManufacturer_SelectionChanged"/>
-                    
+
                 </StackPanel>
             </StackPanel>
         </Menu>
@@ -73,6 +79,6 @@
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
-        <Frame x:Name="MainFrame" Grid.Row="1" Margin="5" Padding="5" NavigationUIVisibility="Hidden" Visibility="Collapsed"/>
+        <Frame x:Name="MainFrame" Grid.Row="1" Margin="5" Padding="5" NavigationUIVisibility="Hidden" Visibility="Collapsed" Background="{StaticResource BGColor}"/>
     </Grid>
 </Window>

@@ -5,8 +5,48 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PCBuilder.Pages"
         mc:Ignorable="d"
-        Title="ComponentsPage" Height="450" Width="800">
+        Title="ComponentsPage">
     <Grid>
-        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="*" MinWidth="250"/>
+        </Grid.ColumnDefinitions>
+
+        <ListBox x:Name="PartsList" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Image Source="{Binding image}" Width="90" Stretch="Uniform" VerticalAlignment="Top"/>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="{Binding parttype_.name}" Foreground="{StaticResource SecondaryTextColor}"/>
+                            <TextBlock Text="{Binding name}" FontWeight="SemiBold" Foreground="{StaticResource PrimaryGreenColor}"/>
+                            <TextBlock Text="{Binding Specs}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="{Binding PriceText}" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                            <Button Content="Удалить" Click="RemoveBtn_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Border Grid.Column="1" Margin="5" Padding="10" CornerRadius="8" Background="{StaticResource SurfaceColor}" VerticalAlignment="Top">
+            <StackPanel>
+                <TextBlock Text="Цена сборки" Foreground="{StaticResource SecondaryTextColor}"/>
+                <TextBlock x:Name="TotalText" FontSize="24" FontWeight="Bold" Foreground="{StaticResource PrimaryGreenColor}"/>
+                <Separator/>
+                <Label Content="Название сборки"/>
+                <TextBox x:Name="NameBox" MaxLength="255"/>
+                <Label Content="Автор"/>
+                <TextBox x:Name="AuthorBox" MaxLength="255"/>
+                <Button x:Name="SaveBtn" Content="Сохранить сборку" Click="SaveBtn_Click"/>
+            </StackPanel>
+        </Border>
     </Grid>
 </Page>

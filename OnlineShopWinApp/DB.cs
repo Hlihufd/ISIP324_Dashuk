@@ -1,13 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 
 namespace PCBuilder
 {
     public static class DB
     {
-        public static PCBuilderDBEntities Context = new PCBuilderDBEntities();
+        public static PCBuilderEntities Context = new PCBuilderEntities();
+        public static List<basepart_> SelectedParts = new List<basepart_>();
+        public const int StorageTypeId = 8;
     }
 }

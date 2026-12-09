@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="Хранилище PCBuilderDBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="Хранилище PCBuilderModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="assembly$">
           <Key>
             <PropertyRef Name="id" />
@@ -644,7 +644,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="Хранилище PCBuilderDBModelContainer">
+        <EntityContainer Name="Хранилище PCBuilderModelContainer">
           <EntitySet Name="assembly$" EntityType="Self.assembly$" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="basepart$" EntityType="Self.basepart$" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="boardformfactorcase$" EntityType="Self.boardformfactorcase$" Schema="dbo" store:Type="Tables" />
@@ -811,7 +811,7 @@
     </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
-      <Schema Namespace="PCBuilderDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+      <Schema Namespace="PCBuilderModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
         <EntityType Name="assembly_">
           <Key>
             <PropertyRef Name="id" />
@@ -1517,7 +1517,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="PCBuilderDBEntities" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="PCBuilderEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="assembly_" EntityType="Self.assembly_" />
           <EntitySet Name="basepart_" EntityType="Self.basepart_" />
           <EntitySet Name="boardformfactorcase_" EntityType="Self.boardformfactorcase_" />
@@ -1685,9 +1685,9 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="Хранилище PCBuilderDBModelContainer" CdmEntityContainer="PCBuilderDBEntities">
+        <EntityContainerMapping StorageEntityContainer="Хранилище PCBuilderModelContainer" CdmEntityContainer="PCBuilderEntities">
           <EntitySetMapping Name="assembly_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.assembly_">
+            <EntityTypeMapping TypeName="PCBuilderModel.assembly_">
               <MappingFragment StoreEntitySet="assembly$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="name" ColumnName="name" />
@@ -1696,7 +1696,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="basepart_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.basepart_">
+            <EntityTypeMapping TypeName="PCBuilderModel.basepart_">
               <MappingFragment StoreEntitySet="basepart$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="name" ColumnName="name" />
@@ -1708,7 +1708,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="boardformfactorcase_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.boardformfactorcase_">
+            <EntityTypeMapping TypeName="PCBuilderModel.boardformfactorcase_">
               <MappingFragment StoreEntitySet="boardformfactorcase$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="caseid" ColumnName="caseid" />
@@ -1717,7 +1717,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="case_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.case_">
+            <EntityTypeMapping TypeName="PCBuilderModel.case_">
               <MappingFragment StoreEntitySet="case$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="sizeid" ColumnName="sizeid" />
@@ -1727,7 +1727,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="casesize_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.casesize_">
+            <EntityTypeMapping TypeName="PCBuilderModel.casesize_">
               <MappingFragment StoreEntitySet="casesize$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="name" ColumnName="name" />
@@ -1735,7 +1735,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="certificate_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.certificate_">
+            <EntityTypeMapping TypeName="PCBuilderModel.certificate_">
               <MappingFragment StoreEntitySet="certificate$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="name" ColumnName="name" />
@@ -1743,7 +1743,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="cpu_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.cpu_">
+            <EntityTypeMapping TypeName="PCBuilderModel.cpu_">
               <MappingFragment StoreEntitySet="cpu$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="socketid" ColumnName="socketid" />
@@ -1758,7 +1758,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="fandimension_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.fandimension_">
+            <EntityTypeMapping TypeName="PCBuilderModel.fandimension_">
               <MappingFragment StoreEntitySet="fandimension$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="name" ColumnName="name" />
@@ -1766,7 +1766,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="formfactor_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.formfactor_">
+            <EntityTypeMapping TypeName="PCBuilderModel.formfactor_">
               <MappingFragment StoreEntitySet="formfactor$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="name" ColumnName="name" />
@@ -1774,7 +1774,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="gpu_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.gpu_">
+            <EntityTypeMapping TypeName="PCBuilderModel.gpu_">
               <MappingFragment StoreEntitySet="gpu$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="gpuinterfaceid" ColumnName="gpuinterfaceid" />
@@ -1786,7 +1786,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="gpuinterface_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.gpuinterface_">
+            <EntityTypeMapping TypeName="PCBuilderModel.gpuinterface_">
               <MappingFragment StoreEntitySet="gpuinterface$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="name" ColumnName="name" />
@@ -1794,7 +1794,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="hdd_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.hdd_">
+            <EntityTypeMapping TypeName="PCBuilderModel.hdd_">
               <MappingFragment StoreEntitySet="hdd$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="rotationspeed" ColumnName="rotationspeed" />
@@ -1802,7 +1802,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="igpu_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.igpu_">
+            <EntityTypeMapping TypeName="PCBuilderModel.igpu_">
               <MappingFragment StoreEntitySet="igpu$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="name" ColumnName="name" />
@@ -1810,7 +1810,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="manufacturer_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.manufacturer_">
+            <EntityTypeMapping TypeName="PCBuilderModel.manufacturer_">
               <MappingFragment StoreEntitySet="manufacturer$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="name" ColumnName="name" />
@@ -1818,7 +1818,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="memorytype_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.memorytype_">
+            <EntityTypeMapping TypeName="PCBuilderModel.memorytype_">
               <MappingFragment StoreEntitySet="memorytype$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="name" ColumnName="name" />
@@ -1826,7 +1826,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="motherboard_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.motherboard_">
+            <EntityTypeMapping TypeName="PCBuilderModel.motherboard_">
               <MappingFragment StoreEntitySet="motherboard$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="socketid" ColumnName="socketid" />
@@ -1840,7 +1840,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="partassembly_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.partassembly_">
+            <EntityTypeMapping TypeName="PCBuilderModel.partassembly_">
               <MappingFragment StoreEntitySet="partassembly$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="partid" ColumnName="partid" />
@@ -1849,7 +1849,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="parttype_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.parttype_">
+            <EntityTypeMapping TypeName="PCBuilderModel.parttype_">
               <MappingFragment StoreEntitySet="parttype$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="name" ColumnName="name" />
@@ -1857,7 +1857,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="powersupply_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.powersupply_">
+            <EntityTypeMapping TypeName="PCBuilderModel.powersupply_">
               <MappingFragment StoreEntitySet="powersupply$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="power" ColumnName="power" />
@@ -1867,7 +1867,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="processorcooler_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.processorcooler_">
+            <EntityTypeMapping TypeName="PCBuilderModel.processorcooler_">
               <MappingFragment StoreEntitySet="processorcooler$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="fandimensionid" ColumnName="fandimensionid" />
@@ -1879,7 +1879,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="ram_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.ram_">
+            <EntityTypeMapping TypeName="PCBuilderModel.ram_">
               <MappingFragment StoreEntitySet="ram$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="memorytypeid" ColumnName="memorytypeid" />
@@ -1891,7 +1891,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="socket_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.socket_">
+            <EntityTypeMapping TypeName="PCBuilderModel.socket_">
               <MappingFragment StoreEntitySet="socket$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="name" ColumnName="name" />
@@ -1899,7 +1899,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="socketprocessorcooler_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.socketprocessorcooler_">
+            <EntityTypeMapping TypeName="PCBuilderModel.socketprocessorcooler_">
               <MappingFragment StoreEntitySet="socketprocessorcooler$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="socketid" ColumnName="socketid" />
@@ -1908,7 +1908,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="ssd_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.ssd_">
+            <EntityTypeMapping TypeName="PCBuilderModel.ssd_">
               <MappingFragment StoreEntitySet="ssd$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="tbw" ColumnName="tbw" />
@@ -1916,7 +1916,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="storagedevice_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.storagedevice_">
+            <EntityTypeMapping TypeName="PCBuilderModel.storagedevice_">
               <MappingFragment StoreEntitySet="storagedevice$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="capacity" ColumnName="capacity" />
@@ -1926,7 +1926,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="storagedeviceinterface_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.storagedeviceinterface_">
+            <EntityTypeMapping TypeName="PCBuilderModel.storagedeviceinterface_">
               <MappingFragment StoreEntitySet="storagedeviceinterface$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="name" ColumnName="name" />
@@ -1934,7 +1934,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="storagedevicetype_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.storagedevicetype_">
+            <EntityTypeMapping TypeName="PCBuilderModel.storagedevicetype_">
               <MappingFragment StoreEntitySet="storagedevicetype$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="name" ColumnName="name" />
@@ -1942,7 +1942,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="videoconnector_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.videoconnector_">
+            <EntityTypeMapping TypeName="PCBuilderModel.videoconnector_">
               <MappingFragment StoreEntitySet="videoconnector$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="name" ColumnName="name" />
@@ -1950,7 +1950,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="videoconnectorgpu_">
-            <EntityTypeMapping TypeName="PCBuilderDBModel.videoconnectorgpu_">
+            <EntityTypeMapping TypeName="PCBuilderModel.videoconnectorgpu_">
               <MappingFragment StoreEntitySet="videoconnectorgpu$">
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="gpuid" ColumnName="gpuid" />

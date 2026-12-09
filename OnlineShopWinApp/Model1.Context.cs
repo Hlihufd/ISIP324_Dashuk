@@ -13,10 +13,10 @@ namespace PCBuilder
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class PCBuilderDBEntities : DbContext
+    public partial class PCBuilderEntities : DbContext
     {
-        public PCBuilderDBEntities()
-            : base("name=PCBuilderDBEntities")
+        public PCBuilderEntities()
+            : base("name=PCBuilderEntities")
         {
         }
     
