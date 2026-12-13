@@ -1,16 +1,11 @@
 ﻿using RoguelikeWPF.Models.Enums;
 using System;
-using System.Collections.Generic;
-using System.IO.Ports;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace RoguelikeWPF.Models
 {
-    public abstract class Item
+    internal abstract class Item
     {
-        public string Name { get; protected set; }
+        public string Name { get; }
         public ItemRarity Rarity { get; }
         public ItemType Type { get; }
 
@@ -26,5 +21,4 @@ namespace RoguelikeWPF.Models
 
         public abstract string GetStatsDescription();
     }
-
 }

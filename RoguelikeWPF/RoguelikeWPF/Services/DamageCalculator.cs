@@ -1,12 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using RoguelikeWPF.Models;
+using System;
 
 namespace RoguelikeWPF.Services
 {
-    internal class DamageCalculator
+    internal static class DamageCalculator
     {
+        public static double CalculateDamage(
+            Entity attacker,
+            Entity target,
+            bool ignoreProtection)
+        {
+            double damage = attacker.GetTotalAttack();
+
+            if (!ignoreProtection)
+                damage -= target.GetTotalProtection();
+
+            return Math.Max(0, damage);
+        }
     }
 }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using RoguelikeWPF.Services;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -16,15 +17,29 @@ namespace RoguelikeWPF.Models
 
         public override void PerformAttack(Entity target)
         {
+            if (target == null)
+                throw new ArgumentNullException(nameof(target));
             if (!IsAlive)
                 return;
             if (!target.IsAlive)
                 return;
-            if (target == null)
-                throw new ArgumentNullException(nameof(target));
 
-            double damage = GetTotalAttack();
+
+            double damage = DamageCalculator.CalculateDamage(
+                this,
+                target,
+                IgnoresTargetProtection
+            );
             target.TakeDamage(damage);
+            ApplySpecialEffect(target);
+        }
+
+        protected virtual bool IgnoresTargetProtection => false;
+        public virtual bool CanFreezeTarget => false;
+
+        protected virtual void ApplySpecialEffect(Entity target)
+        {
+
         }
     }
 }

@@ -3,19 +3,26 @@ using System;
 
 namespace RoguelikeWPF.Models
 {
-    public abstract class Entity
+    internal abstract class Entity
     {
-        public string Name { get; private set; }
+        public string Name { get; }
 
         public double CurrentHP { get; private set; }
-        public double MaxHP { get; private set; }
+        public double MaxHP { get; }
 
         public double BasicAttack { get; protected set; }
         public double BasicProtection { get; protected set; }
 
         public bool IsAlive => CurrentHP > 0;
 
-        protected Entity(string name, double currentHP, double maxHP, double basicAttack, double basicProtection)
+        public bool IsFrozen { get; private set; }
+
+        protected Entity(
+            string name,
+            double currentHP,
+            double maxHP,
+            double basicAttack,
+            double basicProtection)
         {
             if (string.IsNullOrWhiteSpace(name))
                 throw new ArgumentException("Имя не может быть пустым");
@@ -26,8 +33,11 @@ namespace RoguelikeWPF.Models
             if (currentHP < 0 || currentHP > maxHP)
                 throw new ArgumentOutOfRangeException(nameof(currentHP));
 
-            if (basicAttack < 0 || basicProtection < 0)
-                throw new ArgumentException("Характеристики не могут быть отрицательными");
+            if (basicAttack < 0)
+                throw new ArgumentOutOfRangeException(nameof(basicAttack));
+
+            if (basicProtection < 0)
+                throw new ArgumentOutOfRangeException(nameof(basicProtection));
 
             Name = name;
             CurrentHP = currentHP;
@@ -46,26 +56,43 @@ namespace RoguelikeWPF.Models
             return BasicProtection;
         }
 
-        public void TakeDamage(double damage)
+        public virtual void TakeDamage(double damage)
         {
-            if (!IsAlive)
-                return;
             if (damage < 0)
                 throw new ArgumentOutOfRangeException(nameof(damage));
+
+            if (!IsAlive)
+                return;
 
             CurrentHP = Math.Max(0, CurrentHP - damage);
         }
 
         public void Heal(double amount)
         {
-            if (!IsAlive)
-                return;
             if (amount < 0)
                 throw new ArgumentOutOfRangeException(nameof(amount));
 
+            if (!IsAlive)
+                return;
+
             CurrentHP = Math.Min(MaxHP, CurrentHP + amount);
         }
+
+        public void ApplyFreeze()
+        {
+            if (IsAlive)
+                IsFrozen = true;
+        }
+
+        public bool ConsumeFreeze()
+        {
+            if (!IsFrozen)
+                return false;
+
+            IsFrozen = false;
+            return true;
+        }
+
         public abstract void PerformAttack(Entity target);
-        
     }
 }
