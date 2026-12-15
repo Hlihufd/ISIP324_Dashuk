@@ -3,18 +3,26 @@ using System;
 
 namespace RoguelikeWPF.Models
 {
-    public class HealPotion : Item
+    internal class HealPotion : Item
     {
-        public double HealAmount { get; }
-        public string ImagePath { get; protected set; }
-        public HealPotion(string imagePath, ItemRarity rarity , double healAmount) : base("Лечебное зелье", rarity, ItemType.Potion)
+        public HealPotion(string name, ItemRarity rarity) : base(name, rarity, ItemType.Potion)
         {
-            ImagePath = imagePath;
-            HealAmount = healAmount;
         }
+
+        public void Use(Player target)
+        {
+            if (target == null)
+                throw new ArgumentNullException(nameof(target));
+
+            if (!target.IsAlive)
+                return;
+
+            target.Heal(target.MaxHP);
+        }
+
         public override string GetStatsDescription()
         {
-            return $"Восстановление здоровья: +{HealAmount}";
+            return "Полностью восстанавливает здоровье";
         }
     }
 }

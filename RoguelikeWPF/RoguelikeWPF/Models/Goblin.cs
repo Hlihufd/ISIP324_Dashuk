@@ -1,30 +1,26 @@
-﻿using RoguelikeWPF.Services;
-using System;
+﻿using System;
 
 namespace RoguelikeWPF.Models
 {
     internal class Goblin : Enemy
     {
-        private readonly RNG _rng = new RNG();
+        private readonly double _criticalChance;
 
-        public Goblin() : base("Goblin", 30, 30, 12, 3) 
+        public Goblin() : this("Goblin", 30, 12, 3, 20)
         {
         }
 
-        public override void PerformAttack(Entity target)
+        protected Goblin(string name, double hp, double attack, double protection, double criticalChance) : base(name, hp, hp, attack, protection)
         {
-            if(target == null)
-                throw new ArgumentNullException(nameof(target));
-            if (!IsAlive || !target.IsAlive)
-                return;
-            double damage = GetTotalAttack();
-
-            if (_rng.RollChance(20))
+            if (double.IsNaN(criticalChance) || double.IsInfinity(criticalChance) || criticalChance < 0 || criticalChance > 100)
             {
-                damage *= 2;
+                throw new ArgumentOutOfRangeException(
+                    nameof(criticalChance));
             }
-            
-            target.TakeDamage(damage);
+
+            _criticalChance = criticalChance;
         }
+
+        protected override double CriticalChance => _criticalChance;
     }
 }

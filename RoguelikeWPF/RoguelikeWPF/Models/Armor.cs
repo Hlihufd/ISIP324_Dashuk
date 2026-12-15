@@ -7,7 +7,7 @@ namespace RoguelikeWPF.Models
     {
         public int DefenseBonus { get; }
 
-        public Armor(string name, int defenseBonus, ItemRarity rarity)
+        public Armor( string name, int defenseBonus, ItemRarity rarity)
             : base(name, rarity, ItemType.Armor)
         {
             if (defenseBonus < 0)

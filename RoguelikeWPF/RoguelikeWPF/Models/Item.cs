@@ -6,13 +6,21 @@ namespace RoguelikeWPF.Models
     internal abstract class Item
     {
         public string Name { get; }
+
         public ItemRarity Rarity { get; }
+
         public ItemType Type { get; }
 
-        protected Item(string name, ItemRarity rarity, ItemType type)
+        protected Item(
+            string name,
+            ItemRarity rarity,
+            ItemType type)
         {
             if (string.IsNullOrWhiteSpace(name))
-                throw new ArgumentException("Название не может быть пустым");
+                throw new ArgumentException(
+                    "Название предмета не может быть пустым",
+                    nameof(name)
+                );
 
             Name = name;
             Rarity = rarity;

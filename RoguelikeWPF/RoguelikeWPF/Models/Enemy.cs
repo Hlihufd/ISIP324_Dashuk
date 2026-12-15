@@ -1,16 +1,26 @@
 ﻿using RoguelikeWPF.Services;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 
 namespace RoguelikeWPF.Models
 {
     internal abstract class Enemy : Entity
     {
-        protected Enemy(string name, double currentHP, double maxHP, double basicAttack, double basicProtection)
+        private readonly RNG _rng = new RNG();
+
+        protected virtual bool IgnoresTargetProtection => false;
+
+        protected virtual double CriticalChance => 0;
+
+        protected virtual double FreezeChance => 0;
+
+        public virtual bool IsBoss => false;
+
+        protected Enemy(
+            string name,
+            double currentHP,
+            double maxHP,
+            double basicAttack,
+            double basicProtection)
             : base(name, currentHP, maxHP, basicAttack, basicProtection)
         {
         }
@@ -19,27 +29,25 @@ namespace RoguelikeWPF.Models
         {
             if (target == null)
                 throw new ArgumentNullException(nameof(target));
-            if (!IsAlive)
-                return;
-            if (!target.IsAlive)
+
+            if (!IsAlive || !target.IsAlive)
                 return;
 
+            double damageMultiplier = _rng.RollChance(CriticalChance) ? 2.0 : 1.0;
 
-            double damage = DamageCalculator.CalculateDamage(
-                this,
-                target,
-                IgnoresTargetProtection
-            );
-            target.TakeDamage(damage);
-            ApplySpecialEffect(target);
+            bool attackHit = target.ReceiveAttack(GetTotalAttack(), IgnoresTargetProtection, damageMultiplier);
+
+            if (attackHit && target.IsAlive)
+                ApplySpecialEffect(target);
         }
-
-        protected virtual bool IgnoresTargetProtection => false;
-        public virtual bool CanFreezeTarget => false;
 
         protected virtual void ApplySpecialEffect(Entity target)
         {
+            if (FreezeChance <= 0)
+                return;
 
+            if (_rng.RollChance(FreezeChance))
+                target.ApplyFreeze();
         }
     }
 }

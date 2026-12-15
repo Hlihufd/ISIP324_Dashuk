@@ -7,11 +7,15 @@ namespace RoguelikeWPF.Models
     {
         private readonly List<Item> _items = new List<Item>();
 
+        public int Count => _items.Count;
+
+        public IReadOnlyList<Item> Items => _items.AsReadOnly();
+
         public void AddItem(Item item)
         {
-            if(item == null) 
+            if (item == null)
                 throw new ArgumentNullException(nameof(item));
-            
+
             _items.Add(item);
         }
 
@@ -22,18 +26,18 @@ namespace RoguelikeWPF.Models
 
             return _items.Remove(item);
         }
-         
-        public IReadOnlyList<Item> Items => _items.AsReadOnly();
-
-        public int Count => _items.Count;
 
         public Item FindItemByName(string name)
         {
-            if(string.IsNullOrWhiteSpace(name)) 
-                throw new ArgumentException("Название не может быть пустым", nameof(name));
+            if (string.IsNullOrWhiteSpace(name))
+                throw new ArgumentException(
+                    "Название не может быть пустым",
+                    nameof(name)
+                );
 
-            return _items.Find(item => item.Name == name);
-
+            return _items.Find(
+                item => string.Equals(item.Name, name,StringComparison.OrdinalIgnoreCase)
+            );
         }
     }
 }

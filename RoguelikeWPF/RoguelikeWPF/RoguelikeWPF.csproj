@@ -56,12 +56,24 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Animation\CharacterAnimationController.cs" />
+    <Compile Include="Animation\SpriteAnimator.cs" />
+    <Compile Include="Models\ArchmageCppBoss.cs" />
+    <Compile Include="Models\Enums\BattleResult.cs" />
+    <Compile Include="Models\Enums\GameEventType.cs" />
     <Compile Include="Models\Inventory.cs" />
+    <Compile Include="Models\KowalskyBoss.cs" />
     <Compile Include="Models\Mage.cs" />
-    <Compile Include="Models\Potion.cs" />
+    <Compile Include="Models\PestovBoss.cs" />
     <Compile Include="Models\Skeleton.cs" />
     <Compile Include="Models\Goblin.cs" />
+    <Compile Include="Models\VvgBoss.cs" />
     <Compile Include="Services\BattleSystem.cs" />
+    <Compile Include="Services\EventLog.cs" />
+    <Compile Include="Services\GameEvent.cs" />
+    <Compile Include="Services\GameManager.cs" />
+    <Compile Include="Services\LevelGenerator.cs" />
+    <Compile Include="Services\LootGenerator.cs" />
     <Compile Include="Services\RNG.cs" />
     <Compile Include="Services\DamageCalculator.cs" />
     <Page Include="MainWindow.xaml">
@@ -76,7 +88,19 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Page Include="Styles\Pixel.xaml">
+    <Page Include="Styles\ArmorSprites.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Styles\ItemSprites.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Styles\SpriteResources.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Styles\Styles.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -118,7 +142,193 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Images\" />
+    <Resource Include="Images\Characters\Player\knight_m_hit_anim_f0.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Player\knight_m_idle_anim_f1.png" />
+    <Resource Include="Images\Characters\Player\knight_m_idle_anim_f2.png" />
+    <Resource Include="Images\Characters\Player\knight_m_idle_anim_f3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Player\knight_m_idle_anim_f0.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Goblin\goblin_idle_anim_f0.png" />
+    <Resource Include="Images\Characters\Goblin\goblin_idle_anim_f1.png" />
+    <Resource Include="Images\Characters\Goblin\goblin_idle_anim_f2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Goblin\goblin_idle_anim_f3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Skeleton\skelet_idle_anim_f0.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Skeleton\skelet_idle_anim_f1.png" />
+    <Resource Include="Images\Characters\Skeleton\skelet_idle_anim_f2.png" />
+    <Resource Include="Images\Characters\Skeleton\skelet_idle_anim_f3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Mage\wizzard_m_idle_anim_f0.png" />
+    <Resource Include="Images\Characters\Mage\wizzard_m_idle_anim_f1.png" />
+    <Resource Include="Images\Characters\Mage\wizzard_m_idle_anim_f2.png" />
+    <Resource Include="Images\Characters\Mage\wizzard_m_idle_anim_f3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Items\Weapons\weapon_rusty_sword.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Items\Weapons\weapon_knight_sword.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Items\Weapons\weapon_golden_sword.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Items\Weapons\weapon_axe.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Items\Weapons\weapon_bow.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Items\Weapons\weapon_green_magic_staff.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Items\Weapons\weapon_red_magic_staff.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Items\Potions\flask_big_red.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Items\Potions\flask_red.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\VvgBoss\GoblinBeastDownIdle.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\VvgBoss\GoblinBeastDownAttack01.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\VvgBoss\GoblinBeastDownAttack02.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\VvgBoss\GoblinBeastDownAttack03.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\VvgBoss\GoblinBeastDownHurt.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\VvgBoss\GoblinBeastDownDeath.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\KowalskyBoss\SkeletonKingDownIdle.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\KowalskyBoss\SkeletonKingDownAttack01.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\KowalskyBoss\SkeletonKingDownAttack02.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\KowalskyBoss\SkeletonKingDownAttack03.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\KowalskyBoss\SkeletonKingDownHurt.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\KowalskyBoss\SkeletonKingDownDeath.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\ArchmageCppBoss\NecromancerDownIdle.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\ArchmageCppBoss\NecromancerDownAttack01.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\ArchmageCppBoss\NecromancerDownAttack02.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\ArchmageCppBoss\NecromancerDownAttack03.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\ArchmageCppBoss\NecromancerDownHurt.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\ArchmageCppBoss\NecromancerDownDeath.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\PestovBoss\AncientSkeletonDownIdle.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\PestovBoss\AncientSkeletonDownAttack01.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\PestovBoss\AncientSkeletonDownAttack02.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\PestovBoss\AncientSkeletonDownAttack03.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\PestovBoss\AncientSkeletonDownHurt.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Characters\Bosses\PestovBoss\AncientSkeletonDownDeath.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Items\Armor\Head\common_chainmail_helmet.png" />
+    <Resource Include="Images\Items\Armor\Head\legendary_royal_helmet.png" />
+    <Resource Include="Images\Items\Armor\Head\rare_explorers_ushanka.png" />
+    <Resource Include="Images\Items\Armor\Head\rare_plate_helmet.png" />
+    <Resource Include="Images\Items\Armor\Head\wizards_hat.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Items\Armor\Chest\common_chainmail_chestpiece.png" />
+    <Resource Include="Images\Items\Armor\Chest\common_gambeson.png" />
+    <Resource Include="Images\Items\Armor\Chest\common_ragged_shirt.png" />
+    <Resource Include="Images\Items\Armor\Chest\legendary_royal_chestpiece.png" />
+    <Resource Include="Images\Items\Armor\Chest\magic_sorceress_gambeson.png" />
+    <Resource Include="Images\Items\Armor\Chest\magic_wizards_tunic.png" />
+    <Resource Include="Images\Items\Armor\Chest\rare_plate_chestpiece.png" />
+    <Resource Include="Images\Items\Armor\Chest\Rare Plate Chestpiece.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Items\Armor\Bottom\common_chainmail_leggings.png" />
+    <Resource Include="Images\Items\Armor\Bottom\common_leggings.png" />
+    <Resource Include="Images\Items\Armor\Bottom\rare_explorers_leggings.png" />
+    <Resource Include="Images\Items\Armor\Bottom\rare_plate_leggings.png" />
+    <Resource Include="Images\Items\Armor\Bottom\wizards_leggings.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Items\Armor\Feet\common_chainmail_boots.png" />
+    <Resource Include="Images\Items\Armor\Feet\rare_explorers_boots.png" />
+    <Resource Include="Images\Items\Armor\Feet\rare_plate_boots.png" />
+    <Resource Include="Images\Items\Armor\Feet\wizards_shoes.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Items\Armor\Accessories\common_silver_amulet.png" />
+    <Resource Include="Images\Items\Armor\Accessories\golden_enchanted_ring.png" />
+    <Resource Include="Images\Items\Armor\Accessories\rare_explorers_gloves.png" />
+    <Resource Include="Images\Items\Armor\Accessories\rare_golden_gem_amulet.png" />
+    <Resource Include="Images\Items\Armor\Accessories\silver_enchanted_ring.png" />
+    <Resource Include="Images\Items\Armor\Accessories\wizards_amulet.png" />
+    <Resource Include="Images\Items\Armor\Accessories\wizards_sparkle_ring.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\UI\Chests\chest_full_open_anim_f0.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\UI\Chests\chest_full_open_anim_f1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\UI\Chests\chest_full_open_anim_f2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\UI\Chests\chest_empty_open_anim_f0.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\UI\Chests\chest_empty_open_anim_f1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\UI\Chests\chest_empty_open_anim_f2.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

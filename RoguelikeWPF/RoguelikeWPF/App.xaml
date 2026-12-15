@@ -6,9 +6,13 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="Styles/Pixel.xaml"/>
+                <ResourceDictionary Source="/Styles/Styles.xaml"/>
+                <ResourceDictionary Source="/Styles/SpriteResources.xaml"/>
+                <ResourceDictionary Source="/Styles/ArmorSprites.xaml"/>
+                <ResourceDictionary Source="/Styles/ItemSprites.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
+
 
 </Application>

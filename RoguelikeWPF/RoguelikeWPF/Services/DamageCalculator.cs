@@ -1,21 +1,32 @@
-﻿using RoguelikeWPF.Models;
-using System;
+﻿using System;
 
 namespace RoguelikeWPF.Services
 {
     internal static class DamageCalculator
     {
         public static double CalculateDamage(
-            Entity attacker,
-            Entity target,
-            bool ignoreProtection)
+            double attackDamage,
+            double protection,
+            double damageMultiplier = 1.0)
         {
-            double damage = attacker.GetTotalAttack();
+            if (attackDamage < 0 || double.IsNaN(attackDamage) || double.IsInfinity(attackDamage))
+            {
+                throw new ArgumentOutOfRangeException(nameof(attackDamage));
+            }
 
-            if (!ignoreProtection)
-                damage -= target.GetTotalProtection();
+            if (protection < 0 || double.IsNaN(protection) || double.IsInfinity(protection))
+            {
+                throw new ArgumentOutOfRangeException(nameof(protection));
+            }
 
-            return Math.Max(0, damage);
+            if (damageMultiplier < 0 || double.IsNaN(damageMultiplier) || double.IsInfinity(damageMultiplier))
+            {
+                throw new ArgumentOutOfRangeException(nameof(damageMultiplier));
+            }
+
+            double damageAfterProtection = Math.Max(0, attackDamage - protection);
+
+            return damageAfterProtection * damageMultiplier;
         }
     }
 }

@@ -1,8 +1,9 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- COLORS -->
+    <!-- ================= COLORS ================= -->
 
+    <!-- Main palette -->
     <Color x:Key="BackgroundColor">#14251B</Color>
     <Color x:Key="PanelColor">#203B2A</Color>
     <Color x:Key="PanelLightColor">#2B4932</Color>
@@ -23,20 +24,32 @@
 
     <Color x:Key="BlackColor">#0B160F</Color>
 
-    <!-- ITEM RARITY -->
+    <!-- Victory and defeat -->
+    <Color x:Key="VictoryColor">#739D58</Color>
+    <Color x:Key="VictoryLightColor">#B1D67C</Color>
+
+    <Color x:Key="DefeatColor">#853E3A</Color>
+    <Color x:Key="DefeatLightColor">#D56B61</Color>
+
+    <!-- Chest -->
+    <Color x:Key="ChestColor">#8B5C31</Color>
+    <Color x:Key="ChestLightColor">#C08B4B</Color>
+
+    <!-- Item rarity -->
     <Color x:Key="CommonColor">#AAB4A0</Color>
     <Color x:Key="UncommonColor">#55B96B</Color>
     <Color x:Key="RareColor">#4389D5</Color>
     <Color x:Key="EpicColor">#A66AD8</Color>
     <Color x:Key="LegendaryColor">#E5AD43</Color>
 
-    <!-- POTIONS -->
+    <!-- Potions -->
     <Color x:Key="HealingPotionColor">#E85D75</Color>
     <Color x:Key="GreaterHealingPotionColor">#C93650</Color>
 
 
-    <!-- BRUSHES -->
+    <!-- ================= BRUSHES ================= -->
 
+    <!-- Main palette -->
     <SolidColorBrush x:Key="BackgroundBrush"
                      Color="{StaticResource BackgroundColor}"/>
 
@@ -78,91 +91,177 @@
 
     <SolidColorBrush x:Key="BlackBrush"
                      Color="{StaticResource BlackColor}"/>
-    <!-- ITEM RARITY -->
-    <SolidColorBrush x:Key="CommonBrush" Color="{StaticResource CommonColor}"/>
-    <SolidColorBrush x:Key="UncommonBrush" Color="{StaticResource UncommonColor}"/>
-    <SolidColorBrush x:Key="RareBrush" Color="{StaticResource RareColor}"/>
-    <SolidColorBrush x:Key="EpicBrush" Color="{StaticResource EpicColor}"/>
-    <SolidColorBrush x:Key="LegendaryBrush" Color="{StaticResource LegendaryColor}"/>
 
-    <!-- POTIONS -->
-    <SolidColorBrush x:Key="HealingPotionBrush" Color="{StaticResource HealingPotionColor}"/>
-    <SolidColorBrush x:Key="GreaterHealingPotionBrush" Color="{StaticResource GreaterHealingPotionColor}"/>
-    <SolidColorBrush x:Key="ManaPotionBrush" Color="{StaticResource ManaPotionColor}"/>
-    <SolidColorBrush x:Key="DefensePotionBrush" Color="{StaticResource DefensePotionColor}"/>
+    <!-- Victory and defeat -->
+    <SolidColorBrush x:Key="VictoryBrush"
+                     Color="{StaticResource VictoryColor}"/>
+
+    <SolidColorBrush x:Key="VictoryLightBrush"
+                     Color="{StaticResource VictoryLightColor}"/>
+
+    <SolidColorBrush x:Key="DefeatBrush"
+                     Color="{StaticResource DefeatColor}"/>
+
+    <SolidColorBrush x:Key="DefeatLightBrush"
+                     Color="{StaticResource DefeatLightColor}"/>
+
+    <!-- Chest -->
+    <SolidColorBrush x:Key="ChestBrush"
+                     Color="{StaticResource ChestColor}"/>
+
+    <SolidColorBrush x:Key="ChestLightBrush"
+                     Color="{StaticResource ChestLightColor}"/>
+
+    <!-- Item rarity -->
+    <SolidColorBrush x:Key="CommonBrush"
+                     Color="{StaticResource CommonColor}"/>
+
+    <SolidColorBrush x:Key="UncommonBrush"
+                     Color="{StaticResource UncommonColor}"/>
+
+    <SolidColorBrush x:Key="RareBrush"
+                     Color="{StaticResource RareColor}"/>
+
+    <SolidColorBrush x:Key="EpicBrush"
+                     Color="{StaticResource EpicColor}"/>
+
+    <SolidColorBrush x:Key="LegendaryBrush"
+                     Color="{StaticResource LegendaryColor}"/>
+
+    <!-- Potions -->
+    <SolidColorBrush x:Key="HealingPotionBrush"
+                     Color="{StaticResource HealingPotionColor}"/>
+
+    <SolidColorBrush x:Key="GreaterHealingPotionBrush"
+                     Color="{StaticResource GreaterHealingPotionColor}"/>
 
 
-    <!-- FONTS -->
+    <!-- ================= FONTS ================= -->
 
     <FontFamily x:Key="MainFont">Consolas</FontFamily>
     <FontFamily x:Key="PixelFont">Press Start 2P</FontFamily>
 
 
-    <!-- WINDOW -->
+    <!-- ================= WINDOW ================= -->
 
-    <Style x:Key="PixelWindow" TargetType="Window">
+    <Style x:Key="PixelWindow"
+           TargetType="{x:Type Window}">
+
         <Setter Property="Background"
                 Value="{StaticResource BackgroundBrush}"/>
+
         <Setter Property="Foreground"
                 Value="{StaticResource TextBrush}"/>
+
         <Setter Property="FontFamily"
                 Value="{StaticResource MainFont}"/>
-        <Setter Property="FontSize" Value="16"/>
+
+        <Setter Property="FontSize"
+                Value="16"/>
+
     </Style>
 
 
-    <!-- TEXT  -->
+    <!-- ================= TEXT ================= -->
 
-    <Style x:Key="PixelTitle" TargetType="TextBlock">
+    <Style x:Key="PixelTitle"
+           TargetType="{x:Type TextBlock}">
+
         <Setter Property="FontFamily"
                 Value="{StaticResource PixelFont}"/>
-        <Setter Property="FontSize" Value="24"/>
+
+        <Setter Property="FontSize"
+                Value="24"/>
+
         <Setter Property="Foreground"
                 Value="{StaticResource LightGreenBrush}"/>
-        <Setter Property="FontWeight" Value="Bold"/>
-        <Setter Property="TextAlignment" Value="Center"/>
-        <Setter Property="TextWrapping" Value="Wrap"/>
+
+        <Setter Property="FontWeight"
+                Value="Bold"/>
+
+        <Setter Property="TextAlignment"
+                Value="Center"/>
+
+        <Setter Property="TextWrapping"
+                Value="Wrap"/>
+
     </Style>
 
-    <Style x:Key="PixelSubtitle" TargetType="TextBlock">
+    <Style x:Key="PixelSubtitle"
+           TargetType="{x:Type TextBlock}">
+
         <Setter Property="FontFamily"
                 Value="{StaticResource MainFont}"/>
-        <Setter Property="FontSize" Value="20"/>
+
+        <Setter Property="FontSize"
+                Value="20"/>
+
         <Setter Property="Foreground"
                 Value="{StaticResource GoldLightBrush}"/>
-        <Setter Property="FontWeight" Value="Bold"/>
+
+        <Setter Property="FontWeight"
+                Value="Bold"/>
+
     </Style>
 
-    <Style x:Key="PixelText" TargetType="TextBlock">
+    <Style x:Key="PixelText"
+           TargetType="{x:Type TextBlock}">
+
         <Setter Property="FontFamily"
                 Value="{StaticResource MainFont}"/>
-        <Setter Property="FontSize" Value="16"/>
+
+        <Setter Property="FontSize"
+                Value="16"/>
+
         <Setter Property="Foreground"
                 Value="{StaticResource TextBrush}"/>
-        <Setter Property="TextWrapping" Value="Wrap"/>
+
+        <Setter Property="TextWrapping"
+                Value="Wrap"/>
+
     </Style>
 
-    <Style x:Key="PixelSmallText" TargetType="TextBlock">
+    <Style x:Key="PixelSmallText"
+           TargetType="{x:Type TextBlock}">
+
         <Setter Property="FontFamily"
                 Value="{StaticResource MainFont}"/>
-        <Setter Property="FontSize" Value="13"/>
+
+        <Setter Property="FontSize"
+                Value="13"/>
+
         <Setter Property="Foreground"
                 Value="{StaticResource MutedTextBrush}"/>
-        <Setter Property="TextWrapping" Value="Wrap"/>
+
+        <Setter Property="TextWrapping"
+                Value="Wrap"/>
+
     </Style>
 
 
     <!-- ================= PANELS ================= -->
 
-    <Style x:Key="PixelPanel" TargetType="Border">
+    <Style x:Key="PixelPanel"
+           TargetType="{x:Type Border}">
+
         <Setter Property="Background"
                 Value="{StaticResource PanelBrush}"/>
+
         <Setter Property="BorderBrush"
                 Value="{StaticResource BorderBrush}"/>
-        <Setter Property="BorderThickness" Value="3"/>
-        <Setter Property="Padding" Value="12"/>
-        <Setter Property="CornerRadius" Value="0"/>
-        <Setter Property="SnapsToDevicePixels" Value="True"/>
+
+        <Setter Property="BorderThickness"
+                Value="3"/>
+
+        <Setter Property="Padding"
+                Value="12"/>
+
+        <Setter Property="CornerRadius"
+                Value="0"/>
+
+        <Setter Property="SnapsToDevicePixels"
+                Value="True"/>
+
         <Setter Property="Effect">
             <Setter.Value>
                 <DropShadowEffect Color="#000000"
@@ -171,40 +270,69 @@
                                   Opacity="0.7"/>
             </Setter.Value>
         </Setter>
+
     </Style>
 
-    <Style x:Key="PixelInnerPanel" TargetType="Border">
+    <Style x:Key="PixelInnerPanel"
+           TargetType="{x:Type Border}">
+
         <Setter Property="Background"
                 Value="{StaticResource PanelLightBrush}"/>
+
         <Setter Property="BorderBrush"
                 Value="{StaticResource DarkGreenBrush}"/>
-        <Setter Property="BorderThickness" Value="2"/>
-        <Setter Property="Padding" Value="8"/>
-        <Setter Property="CornerRadius" Value="0"/>
+
+        <Setter Property="BorderThickness"
+                Value="2"/>
+
+        <Setter Property="Padding"
+                Value="8"/>
+
+        <Setter Property="CornerRadius"
+                Value="0"/>
+
     </Style>
 
 
-    <!-- BUTTONS -->
+    <!-- ================= BUTTONS ================= -->
 
-    <Style x:Key="PixelButton" TargetType="Button">
+    <Style x:Key="PixelButton"
+           TargetType="{x:Type Button}">
+
         <Setter Property="Background"
                 Value="{StaticResource GreenBrush}"/>
+
         <Setter Property="Foreground"
                 Value="{StaticResource BlackBrush}"/>
+
         <Setter Property="BorderBrush"
                 Value="{StaticResource LightGreenBrush}"/>
-        <Setter Property="BorderThickness" Value="3"/>
-        <Setter Property="Padding" Value="18,10"/>
+
+        <Setter Property="BorderThickness"
+                Value="3"/>
+
+        <Setter Property="Padding"
+                Value="18,10"/>
+
         <Setter Property="FontFamily"
                 Value="{StaticResource MainFont}"/>
-        <Setter Property="FontSize" Value="16"/>
-        <Setter Property="FontWeight" Value="Bold"/>
-        <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="SnapsToDevicePixels" Value="True"/>
+
+        <Setter Property="FontSize"
+                Value="16"/>
+
+        <Setter Property="FontWeight"
+                Value="Bold"/>
+
+        <Setter Property="Cursor"
+                Value="Hand"/>
+
+        <Setter Property="SnapsToDevicePixels"
+                Value="True"/>
 
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="Button">
+                <ControlTemplate TargetType="{x:Type Button}">
+
                     <Border x:Name="ButtonBorder"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
@@ -216,93 +344,129 @@
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
                             RecognizesAccessKey="True"/>
+
                     </Border>
 
                     <ControlTemplate.Triggers>
 
                         <Trigger Property="IsMouseOver"
                                  Value="True">
+
                             <Setter TargetName="ButtonBorder"
                                     Property="Background"
                                     Value="{StaticResource LightGreenBrush}"/>
+
                             <Setter TargetName="ButtonBorder"
                                     Property="BorderBrush"
                                     Value="{StaticResource GoldBrush}"/>
+
                         </Trigger>
 
                         <Trigger Property="IsPressed"
                                  Value="True">
+
                             <Setter TargetName="ButtonBorder"
                                     Property="Background"
                                     Value="{StaticResource DarkGreenBrush}"/>
+
                             <Setter TargetName="ButtonBorder"
                                     Property="BorderBrush"
                                     Value="{StaticResource GreenBrush}"/>
+
                         </Trigger>
 
                         <Trigger Property="IsEnabled"
                                  Value="False">
+
                             <Setter TargetName="ButtonBorder"
                                     Property="Background"
                                     Value="{StaticResource PanelBrush}"/>
-                            <Setter Property="Foreground"
-                                    Value="{StaticResource MutedTextBrush}"/>
+
                             <Setter TargetName="ButtonBorder"
                                     Property="Opacity"
                                     Value="0.5"/>
+
+                            <Setter Property="Foreground"
+                                    Value="{StaticResource MutedTextBrush}"/>
+
                         </Trigger>
 
                     </ControlTemplate.Triggers>
+
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+
     </Style>
 
 
-    <!-- SPECIAL BUTTONS -->
+    <!-- ================= SPECIAL BUTTONS ================= -->
 
     <Style x:Key="PixelDangerButton"
-           TargetType="Button"
+           TargetType="{x:Type Button}"
            BasedOn="{StaticResource PixelButton}">
+
         <Setter Property="Background"
                 Value="{StaticResource RedBrush}"/>
+
         <Setter Property="BorderBrush"
                 Value="{StaticResource RedLightBrush}"/>
+
         <Setter Property="Foreground"
                 Value="{StaticResource TextBrush}"/>
+
     </Style>
 
     <Style x:Key="PixelGoldButton"
-           TargetType="Button"
+           TargetType="{x:Type Button}"
            BasedOn="{StaticResource PixelButton}">
+
         <Setter Property="Background"
                 Value="{StaticResource GoldBrush}"/>
+
         <Setter Property="BorderBrush"
                 Value="{StaticResource GoldLightBrush}"/>
+
     </Style>
 
 
-    <!-- IMAGES -->
+    <!-- ================= IMAGES ================= -->
 
-    <Style x:Key="PixelImage" TargetType="Image">
-        <Setter Property="Stretch" Value="Uniform"/>
+    <Style x:Key="PixelImage"
+           TargetType="{x:Type Image}">
+
+        <Setter Property="Stretch"
+                Value="Uniform"/>
+
         <Setter Property="RenderOptions.BitmapScalingMode"
                 Value="NearestNeighbor"/>
-        <Setter Property="SnapsToDevicePixels" Value="True"/>
+
+        <Setter Property="SnapsToDevicePixels"
+                Value="True"/>
+
     </Style>
 
 
-    <!-- PROGRESS BAR  -->
+    <!-- ================= PROGRESS BAR ================= -->
 
-    <Style x:Key="PixelHealthBar" TargetType="ProgressBar">
-        <Setter Property="Height" Value="18"/>
+    <Style x:Key="PixelHealthBar"
+           TargetType="{x:Type ProgressBar}">
+
+        <Setter Property="Height"
+                Value="18"/>
+
         <Setter Property="Background"
                 Value="{StaticResource DarkGreenBrush}"/>
+
         <Setter Property="Foreground"
                 Value="{StaticResource LightGreenBrush}"/>
+
         <Setter Property="BorderBrush"
                 Value="{StaticResource BorderBrush}"/>
-        <Setter Property="BorderThickness" Value="2"/>
+
+        <Setter Property="BorderThickness"
+                Value="2"/>
+
     </Style>
 
 </ResourceDictionary>

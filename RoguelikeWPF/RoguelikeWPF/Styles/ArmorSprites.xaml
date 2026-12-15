@@ -1,0 +1,102 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- HEAD -->
+
+    <BitmapImage x:Key="CommonChainmailHelmet"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Head/common_chainmail_helmet.png"/>
+
+    <BitmapImage x:Key="LegendaryRoyalHelmet"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Head/legendary_royal_helmet.png"/>
+
+    <BitmapImage x:Key="RareExplorersUshanka"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Head/rare_explorers_ushanka.png"/>
+
+    <BitmapImage x:Key="RarePlateHelmet"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Head/rare_plate_helmet.png"/>
+
+    <BitmapImage x:Key="WizardsHat"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Head/wizards_hat.png"/>
+
+
+    <!-- CHEST -->
+
+    <BitmapImage x:Key="CommonChainmailChestpiece"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Chest/common_chainmail_chestpiece.png"/>
+
+    <BitmapImage x:Key="CommonGambeson"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Chest/common_gambeson.png"/>
+
+    <BitmapImage x:Key="CommonRaggedShirt"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Chest/common_ragged_shirt.png"/>
+
+    <BitmapImage x:Key="LegendaryRoyalChestpiece"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Chest/legendary_royal_chestpiece.png"/>
+
+    <BitmapImage x:Key="MagicSorceressGambeson"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Chest/magic_sorceress_gambeson.png"/>
+
+    <BitmapImage x:Key="MagicWizardsTunic"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Chest/magic_wizards_tunic.png"/>
+
+    <BitmapImage x:Key="RarePlateChestpiece"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Chest/rare_plate_chestpiece.png"/>
+
+
+    <!-- BOTTOM -->
+
+    <BitmapImage x:Key="CommonChainmailLeggings"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Bottom/common_chainmail_leggings.png"/>
+
+    <BitmapImage x:Key="CommonLeggings"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Bottom/common_leggings.png"/>
+
+    <BitmapImage x:Key="RareExplorersLeggings"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Bottom/rare_explorers_leggings.png"/>
+
+    <BitmapImage x:Key="RarePlateLeggings"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Bottom/rare_plate_leggings.png"/>
+
+    <BitmapImage x:Key="WizardsLeggings"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Bottom/wizards_leggings.png"/>
+
+
+    <!-- FEET -->
+
+    <BitmapImage x:Key="CommonChainmailBoots"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Feet/common_chainmail_boots.png"/>
+
+    <BitmapImage x:Key="RareExplorersBoots"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Feet/rare_explorers_boots.png"/>
+
+    <BitmapImage x:Key="RarePlateBoots"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Feet/rare_plate_boots.png"/>
+
+    <BitmapImage x:Key="WizardsShoes"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Feet/wizards_shoes.png"/>
+
+
+    <!-- ACCESSORIES -->
+
+    <BitmapImage x:Key="CommonSilverAmulet"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Accessories/common_silver_amulet.png"/>
+
+    <BitmapImage x:Key="GoldenEnchantedRing"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Accessories/golden_enchanted_ring.png"/>
+
+    <BitmapImage x:Key="RareExplorersGloves"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Accessories/rare_explorers_gloves.png"/>
+
+    <BitmapImage x:Key="RareGoldenGemAmulet"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Accessories/rare_golden_gem_amulet.png"/>
+
+    <BitmapImage x:Key="SilverEnchantedRing"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Accessories/silver_enchanted_ring.png"/>
+
+    <BitmapImage x:Key="WizardsAmulet"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Accessories/wizards_amulet.png"/>
+
+    <BitmapImage x:Key="WizardsSparkleRing"
+                 UriSource="pack://application:,,,/Images/Items/Armor/Accessories/wizards_sparkle_ring.png"/>
+
+</ResourceDictionary>
