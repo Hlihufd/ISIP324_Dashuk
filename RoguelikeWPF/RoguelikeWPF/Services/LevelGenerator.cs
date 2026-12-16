@@ -19,8 +19,8 @@ namespace RoguelikeWPF.Services
             if (turnNumber % 10 == 0)
                 return GenerateBossEvent();
 
-            // 50% вероятность найти сундук.
-            if (_rng.RollChance(50))
+            // 45% вероятность найти сундук.
+            if (_rng.RollChance(45))
             {
                 Item item = _lootGenerator.GenerateRandomItem();
 

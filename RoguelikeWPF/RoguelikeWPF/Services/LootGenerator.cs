@@ -84,9 +84,7 @@ namespace RoguelikeWPF.Services
                     return _rng.RandomRange(10, 15);
 
                 default:
-                    throw new ArgumentOutOfRangeException(
-                        nameof(rarity),
-                        "Неизвестная редкость предмета.");
+                    throw new ArgumentOutOfRangeException(nameof(rarity), "Неизвестная редкость предмета.");
             }
         }
     }

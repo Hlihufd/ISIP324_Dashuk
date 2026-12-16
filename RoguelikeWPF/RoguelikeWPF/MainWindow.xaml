@@ -1,7 +1,7 @@
 ﻿<Window x:Class="RoguelikeWPF.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Подземелье — экспедиция"
+        Title="Подземелье асинхронной боли: все или ничего"
         Width="1440"
         Height="900"
         MinWidth="1150"
@@ -103,7 +103,7 @@
             </Grid.ColumnDefinitions>
 
             <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="EXPEDITION RECORD  /  001"
+                <TextBlock Text="prod. by DEM"
                            FontSize="9"
                            FontFamily="{StaticResource MainFont}"
                            Foreground="{StaticResource GoldBrush}"/>
@@ -115,17 +115,6 @@
             </StackPanel>
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                <StackPanel Margin="0,0,25,0">
-                    <TextBlock Text="ГЛУБИНА" Style="{StaticResource MicroLabel}"/>
-                    <TextBlock x:Name="FloorText" Text="01"
-                               FontSize="21"
-                               Foreground="{StaticResource GoldLightBrush}"
-                               Margin="0,4,0,0"/>
-                </StackPanel>
-
-                <Border Width="1" Height="35"
-                        Background="{StaticResource BorderBrush}"
-                        Margin="0,0,25,0"/>
 
                 <StackPanel>
                     <TextBlock Text="ХОД" Style="{StaticResource MicroLabel}"/>
@@ -331,7 +320,7 @@
 
                         <!-- SCENE TOP MARKERS -->
                         <Grid Grid.Row="0" Margin="12,0">
-                            <TextBlock Text="SECTOR  /  01"
+                            <TextBlock Text="SECTOR  /  ???"
                                        FontSize="9"
                                        Foreground="#71866A"
                                        VerticalAlignment="Center"/>
@@ -502,6 +491,198 @@
                                            HorizontalAlignment="Center"
                                            Margin="0,5,0,0"/>
                             </StackPanel>
+                            <!-- CHEST REWARD OVERLAY -->
+                            <Grid x:Name="ChestRewardOverlay"
+                                  Grid.ColumnSpan="5"
+                                  Panel.ZIndex="50"
+                                  Background="#D90B160F"
+                                  Visibility="Collapsed">
+
+                                <Border Width="680"
+                                        MaxHeight="430"
+                                        Padding="22"
+                                        Background="{StaticResource PanelBrush}"
+                                        BorderBrush="{StaticResource GoldBrush}"
+                                        BorderThickness="2"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center">
+
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <!-- HEADER -->
+                                        <StackPanel Grid.Row="0" Margin="0,0,0,18">
+                                            <TextBlock Text="НАЙДЕННЫЙ СУНДУК"
+                                                       FontFamily="{StaticResource PixelFont}"
+                                                       FontSize="11"
+                                                       Foreground="{StaticResource GoldLightBrush}"
+                                                       HorizontalAlignment="Center"/>
+
+                                            <TextBlock Text="Содержимое тайника"
+                                                       FontSize="19"
+                                                       FontWeight="Bold"
+                                                       Foreground="{StaticResource TextBrush}"
+                                                       HorizontalAlignment="Center"
+                                                       Margin="0,9,0,0"/>
+                                        </StackPanel>
+
+                                        <!-- CONTENT -->
+                                        <Grid Grid.Row="1">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="0.9*"/>
+                                                <ColumnDefinition Width="1.1*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- CHEST AND LOOT IMAGE -->
+                                            <Border Grid.Column="0"
+                                                    Background="#101F16"
+                                                    BorderBrush="{StaticResource BorderBrush}"
+                                                    BorderThickness="1"
+                                                    Padding="12"
+                                                    Margin="0,0,12,0">
+
+                                                <StackPanel VerticalAlignment="Center">
+
+                                                    <Image x:Name="ChestImage"
+                                                           Width="130"
+                                                           Height="110"
+                                                           Stretch="Uniform"
+                                                           RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+
+                                                    <TextBlock Text="НАЙДЕННЫЙ ПРЕДМЕТ"
+                                                               FontFamily="{StaticResource PixelFont}"
+                                                               FontSize="8"
+                                                               Foreground="{StaticResource MutedTextBrush}"
+                                                               HorizontalAlignment="Center"
+                                                               Margin="0,12,0,8"/>
+
+                                                    <Image x:Name="LootItemImage"
+                                                           Width="100"
+                                                           Height="100"
+                                                           Stretch="Uniform"
+                                                           RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+
+                                                    <TextBlock x:Name="LootItemName"
+                                                               Text="Предмет"
+                                                               FontSize="15"
+                                                               FontWeight="Bold"
+                                                               Foreground="{StaticResource TextBrush}"
+                                                               TextAlignment="Center"
+                                                               TextWrapping="Wrap"
+                                                               Margin="0,10,0,4"/>
+
+                                                    <TextBlock x:Name="LootItemRarity"
+                                                               Text="Обычный"
+                                                               FontSize="11"
+                                                               Foreground="{StaticResource GoldLightBrush}"
+                                                               HorizontalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Border>
+
+                                            <!-- ITEM INFORMATION -->
+                                            <StackPanel Grid.Column="1">
+
+                                                <TextBlock Text="ХАРАКТЕРИСТИКИ"
+                                                           FontFamily="{StaticResource PixelFont}"
+                                                           FontSize="9"
+                                                           Foreground="{StaticResource GoldLightBrush}"/>
+
+                                                <Border Background="#101F16"
+                                                        BorderBrush="{StaticResource BorderBrush}"
+                                                        BorderThickness="1"
+                                                        Padding="12"
+                                                        Margin="0,8,0,12">
+
+                                                    <TextBlock x:Name="LootItemStats"
+                                                               Text="Характеристики предмета"
+                                                               FontSize="13"
+                                                               Foreground="{StaticResource TextBrush}"
+                                                               TextWrapping="Wrap"/>
+                                                </Border>
+
+                                                <TextBlock Text="ТЕКУЩАЯ ЭКИПИРОВКА"
+                                                           FontFamily="{StaticResource PixelFont}"
+                                                           FontSize="9"
+                                                           Foreground="{StaticResource GoldLightBrush}"/>
+
+                                                <Border Background="#101F16"
+                                                        BorderBrush="{StaticResource BorderBrush}"
+                                                        BorderThickness="1"
+                                                        Padding="12"
+                                                        Margin="0,8,0,12">
+
+                                                    <StackPanel>
+                                                        <TextBlock x:Name="CurrentEquipmentName"
+                                                                   Text="Не экипировано"
+                                                                   FontSize="13"
+                                                                   FontWeight="Bold"
+                                                                   Foreground="{StaticResource TextBrush}"/>
+
+                                                        <TextBlock x:Name="CurrentEquipmentStats"
+                                                                   Text="Нет бонусов"
+                                                                   FontSize="11"
+                                                                   Foreground="{StaticResource MutedTextBrush}"
+                                                                   Margin="0,5,0,0"/>
+                                                    </StackPanel>
+                                                </Border>
+
+                                                <TextBlock x:Name="LootComparisonText"
+                                                           Text="Сравнение предметов"
+                                                           FontSize="12"
+                                                           Foreground="{StaticResource LightGreenBrush}"
+                                                           TextWrapping="Wrap"/>    
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <!-- CHOICES -->
+                                        <StackPanel Grid.Row="2" Margin="0,18,0,0">
+                                            <TextBlock Text="ЧТО ВЫБИРАЕТЕ?"
+                                                       FontFamily="{StaticResource PixelFont}"
+                                                       FontSize="9"
+                                                       Foreground="{StaticResource MutedTextBrush}"
+                                                       HorizontalAlignment="Center"
+                                                       Margin="0,0,0,10"/>
+
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <Button x:Name="KeepEquipmentButton"
+                                                        Grid.Column="0"
+                                                        Content="Оставить старое"
+                                                        Style="{StaticResource ActionKeyButton}"
+                                                        BorderBrush="{StaticResource BorderBrush}"
+                                                        Margin="3"
+                                                        Padding="8"/>
+
+                                                <Button x:Name="EquipNewItemButton"
+                                                        Grid.Column="1"
+                                                        Content="Экипировать"
+                                                        Style="{StaticResource ActionKeyButton}"
+                                                        BorderBrush="{StaticResource GreenBrush}"
+                                                        Margin="3"
+                                                        Padding="8"/>
+
+                                                <Button x:Name="TakeLootButton"
+                                                        Grid.Column="2"
+                                                        Content="Забрать"
+                                                        Style="{StaticResource ActionKeyButton}"
+                                                        BorderBrush="{StaticResource GoldBrush}"
+                                                        Margin="3"
+                                                        Padding="8"
+                                                        Visibility="Collapsed"/>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </Grid>
                         </Grid>
 
                         <!-- SCENE FOOTER -->

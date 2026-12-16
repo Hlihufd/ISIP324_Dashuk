@@ -1,20 +1,18 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Imaging;
 
 namespace RoguelikeWPF.Animation
 {
-    public class CharacterAnimationController : IDisposable
+    internal sealed class CharacterAnimationController : IDisposable
     {
         private readonly SpriteAnimator _animator;
         private bool _isDisposed;
 
-        // BOSS SPRITE SHEET INFORMATION
-
-        private class SpriteSheetInfo
+        private sealed class SpriteSheetInfo
         {
             public int FrameWidth { get; private set; }
             public int FrameHeight { get; private set; }
@@ -34,7 +32,6 @@ namespace RoguelikeWPF.Animation
         private static readonly Dictionary<string, SpriteSheetInfo>
             BossAnimations = CreateBossAnimations();
 
-
         public CharacterAnimationController(Image image)
         {
             if (image == null)
@@ -43,9 +40,9 @@ namespace RoguelikeWPF.Animation
             _animator = new SpriteAnimator(image);
         }
 
+        public bool IsPlaying => _animator.IsPlaying;
 
-        // REGULAR CHARACTER ANIMATIONS
-
+        // Обычные персонажи: пока в ресурсах для них есть только Idle.
         public void PlayCharacterAnimation(
             string character,
             string animation,
@@ -54,27 +51,28 @@ namespace RoguelikeWPF.Animation
         {
             ThrowIfDisposed();
 
-            if (string.IsNullOrWhiteSpace(character))
-                throw new ArgumentException(
-                    "Character name cannot be empty.",
-                    nameof(character));
+            ValidateAnimationArguments(
+                character,
+                animation,
+                intervalMs);
 
-            if (string.IsNullOrWhiteSpace(animation))
-                throw new ArgumentException(
-                    "Animation name cannot be empty.",
-                    nameof(animation));
+            if (!string.Equals(
+                animation,
+                "Idle",
+                StringComparison.Ordinal))
+            {
+                throw new NotSupportedException(
+                    "Для обычного персонажа отсутствует анимация: " +
+                    character + animation);
+            }
 
-            if (intervalMs <= 0)
-                throw new ArgumentOutOfRangeException(
-                    nameof(intervalMs));
-
-            List<BitmapSource> frames = new List<BitmapSource>();
+            List<BitmapSource> frames =
+                new List<BitmapSource>();
 
             for (int i = 0; i < 4; i++)
             {
-                string resourceKey = character + animation + i;
-
-                frames.Add(GetBitmapSource(resourceKey));
+                frames.Add(
+                    GetBitmapSource(character + animation + i));
             }
 
             _animator.PlayFrames(
@@ -83,26 +81,20 @@ namespace RoguelikeWPF.Animation
                 loop);
         }
 
-
-        // SINGLE CHARACTER FRAME
-
+        // Отображение одного кадра, например PlayerHit.
         public void ShowCharacterFrame(string resourceKey)
         {
             ThrowIfDisposed();
 
             BitmapSource frame = GetBitmapSource(resourceKey);
 
-            _animator.Stop();
-
             _animator.PlayFrames(
                 new BitmapSource[] { frame },
-                TimeSpan.FromMilliseconds(150),
+                TimeSpan.FromMilliseconds(100),
                 false);
         }
 
-
-        // BOSS ANIMATIONS
-
+        // Зацикленная или одноразовая анимация босса.
         public void PlayBossAnimation(
             string bossPrefix,
             string animation,
@@ -111,38 +103,18 @@ namespace RoguelikeWPF.Animation
         {
             ThrowIfDisposed();
 
-            if (string.IsNullOrWhiteSpace(bossPrefix))
-                throw new ArgumentException(
-                    "Boss name cannot be empty.",
-                    nameof(bossPrefix));
+            ValidateAnimationArguments(
+                bossPrefix,
+                animation,
+                intervalMs);
 
-            if (string.IsNullOrWhiteSpace(animation))
-                throw new ArgumentException(
-                    "Animation name cannot be empty.",
-                    nameof(animation));
-
-            if (intervalMs <= 0)
-                throw new ArgumentOutOfRangeException(
-                    nameof(intervalMs));
-
-            string resourceKey = bossPrefix + animation;
-
-            SpriteSheetInfo info;
-
-            if (!BossAnimations.TryGetValue(
-                resourceKey,
-                out info))
-            {
-                throw new ArgumentException(
-                    "Unknown boss animation: " + resourceKey);
-            }
+            SpriteSheetInfo info =
+                GetBossAnimationInfo(bossPrefix, animation);
 
             BitmapSource spriteSheet =
-                GetBitmapSource(resourceKey);
+                GetBitmapSource(bossPrefix + animation);
 
-            bool shouldLoop = loop.HasValue
-                ? loop.Value
-                : animation == "Idle";
+            bool shouldLoop = loop ?? animation == "Idle";
 
             _animator.PlaySpriteSheet(
                 spriteSheet,
@@ -153,26 +125,123 @@ namespace RoguelikeWPF.Animation
                 shouldLoop);
         }
 
+        // Одноразовая анимация босса с ожиданием завершения.
+        public Task PlayBossAnimationAsync(
+            string bossPrefix,
+            string animation,
+            int intervalMs = 120)
+        {
+            ThrowIfDisposed();
 
-        // LOAD RESOURCE
+            ValidateAnimationArguments(
+                bossPrefix,
+                animation,
+                intervalMs);
+
+            SpriteSheetInfo info =
+                GetBossAnimationInfo(bossPrefix, animation);
+
+            BitmapSource spriteSheet =
+                GetBitmapSource(bossPrefix + animation);
+
+            return _animator.PlaySpriteSheetAsync(
+                spriteSheet,
+                info.FrameWidth,
+                info.FrameHeight,
+                info.FrameCount,
+                TimeSpan.FromMilliseconds(intervalMs));
+        }
+
+        public Task PlayBossAttackAsync(
+            string bossPrefix,
+            int attackNumber,
+            int intervalMs = 120)
+        {
+            if (attackNumber < 1 || attackNumber > 3)
+                throw new ArgumentOutOfRangeException(
+                    nameof(attackNumber));
+
+            string animation =
+                "Attack" + attackNumber.ToString("00");
+
+            return PlayBossAnimationAsync(
+                bossPrefix,
+                animation,
+                intervalMs);
+        }
+
+        public Task PlayBossHurtAsync(
+            string bossPrefix,
+            int intervalMs = 120)
+        {
+            return PlayBossAnimationAsync(
+                bossPrefix,
+                "Hurt",
+                intervalMs);
+        }
+
+        public Task PlayBossDeathAsync(
+            string bossPrefix,
+            int intervalMs = 120)
+        {
+            return PlayBossAnimationAsync(
+                bossPrefix,
+                "Death",
+                intervalMs);
+        }
+
+        private SpriteSheetInfo GetBossAnimationInfo(
+            string bossPrefix,
+            string animation)
+        {
+            SpriteSheetInfo info;
+
+            string key = bossPrefix + animation;
+
+            if (!BossAnimations.TryGetValue(key, out info))
+            {
+                throw new ArgumentException(
+                    "Неизвестная анимация босса: " + key);
+            }
+
+            return info;
+        }
 
         private BitmapSource GetBitmapSource(string resourceKey)
         {
-            object resource = Application.Current.TryFindResource(resourceKey);
+            object resource =
+                Application.Current.TryFindResource(resourceKey);
 
             BitmapSource bitmap = resource as BitmapSource;
 
             if (bitmap == null)
             {
                 throw new InvalidOperationException(
-                    "Image resource not found: " + resourceKey);
+                    "Не найден ресурс изображения: " + resourceKey);
             }
 
             return bitmap;
         }
 
+        private static void ValidateAnimationArguments(
+            string character,
+            string animation,
+            int intervalMs)
+        {
+            if (string.IsNullOrWhiteSpace(character))
+                throw new ArgumentException(
+                    "Имя персонажа не может быть пустым.",
+                    nameof(character));
 
-        // CREATE BOSS ANIMATION CONFIGURATION
+            if (string.IsNullOrWhiteSpace(animation))
+                throw new ArgumentException(
+                    "Название анимации не может быть пустым.",
+                    nameof(animation));
+
+            if (intervalMs <= 0)
+                throw new ArgumentOutOfRangeException(
+                    nameof(intervalMs));
+        }
 
         private static Dictionary<string, SpriteSheetInfo>
             CreateBossAnimations()
@@ -180,66 +249,115 @@ namespace RoguelikeWPF.Animation
             Dictionary<string, SpriteSheetInfo> animations =
                 new Dictionary<string, SpriteSheetInfo>();
 
-            // VVG - Goblin Beast
+            // ВВГ — Goblin Beast.
+            AddBossAnimations(
+                animations,
+                "VvgBoss",
+                48, 48,
+                64, 64,
+                48, 48,
+                6, 8, 9, 14, 4, 10);
 
-            AddBossAnimation(animations, "VvgBossIdle", 48, 48, 6);
-            AddBossAnimation(animations, "VvgBossAttack01", 64, 64, 8);
-            AddBossAnimation(animations, "VvgBossAttack02", 64, 64, 9);
-            AddBossAnimation(animations, "VvgBossAttack03", 64, 64, 14);
-            AddBossAnimation(animations, "VvgBossHurt", 48, 48, 4);
-            AddBossAnimation(animations, "VvgBossDeath", 48, 48, 10);
+            // Ковальский — Skeleton King.
+            AddBossAnimations(
+                animations,
+                "KowalskyBoss",
+                48, 48,
+                64, 64,
+                48, 48,
+                6, 10, 4, 12, 4, 13);
 
+            // Архимаг C++ — Necromancer.
+            AddBossAnimations(
+                animations,
+                "ArchmageBoss",
+                48, 48,
+                48, 48,
+                48, 48,
+                6, 7, 7, 12, 4, 11);
 
-            // PESTOV - Ancient Skeleton
+            // Пестов — Ancient Skeleton.
+            AddBossAnimations(
+                animations,
+                "PestovBoss",
+                80, 80,
+                80, 80,
+                80, 80,
+                7, 7, 13, 7, 4, 9);
 
-            AddBossAnimation(animations, "PestovBossIdle", 80, 80, 7);
-            AddBossAnimation(animations, "PestovBossAttack01", 80, 80, 7);
-            AddBossAnimation(animations, "PestovBossAttack02", 80, 80, 13);
-            AddBossAnimation(animations, "PestovBossAttack03", 80, 80, 7);
-            AddBossAnimation(animations, "PestovBossHurt", 80, 80, 4);
-            AddBossAnimation(animations, "PestovBossDeath", 80, 80, 9);
-
-
-            // ARCHMAGE CPP - Necromancer
-
-            AddBossAnimation(animations, "ArchmageBossIdle", 48, 48, 6);
-            AddBossAnimation(animations, "ArchmageBossAttack01", 48, 48, 7);
-            AddBossAnimation(animations, "ArchmageBossAttack02", 48, 48, 7);
-            AddBossAnimation(animations, "ArchmageBossAttack03", 48, 48, 12);
-            AddBossAnimation(animations, "ArchmageBossHurt", 48, 48, 4);
-            AddBossAnimation(animations, "ArchmageBossDeath", 48, 48, 11);
-
-
-            // KOWALSKY - Skeleton King
-
-            AddBossAnimation(animations, "KowalskyBossIdle", 48, 48, 6);
-            AddBossAnimation(animations, "KowalskyBossAttack01", 64, 64, 10);
-            AddBossAnimation(animations, "KowalskyBossAttack02", 128, 128, 4);
-            AddBossAnimation(animations, "KowalskyBossAttack03", 64, 64, 12);
-            AddBossAnimation(animations, "KowalskyBossHurt", 48, 48, 4);
-            AddBossAnimation(animations, "KowalskyBossDeath", 48, 48, 13);
+            // Особый размер второй атаки Ковальского.
+            animations["KowalskyBossAttack02"] =
+                new SpriteSheetInfo(128, 128, 4);
 
             return animations;
         }
 
-
-        private static void AddBossAnimation(
+        private static void AddBossAnimations(
             Dictionary<string, SpriteSheetInfo> animations,
-            string resourceKey,
-            int frameWidth,
-            int frameHeight,
-            int frameCount)
+            string prefix,
+            int idleWidth,
+            int idleHeight,
+            int attackWidth,
+            int attackHeight,
+            int hurtWidth,
+            int hurtHeight,
+            int idleFrames,
+            int attack01Frames,
+            int attack02Frames,
+            int attack03Frames,
+            int hurtFrames,
+            int deathFrames)
         {
             animations.Add(
-                resourceKey,
+                prefix + "Idle",
                 new SpriteSheetInfo(
-                    frameWidth,
-                    frameHeight,
-                    frameCount));
+                    idleWidth,
+                    idleHeight,
+                    idleFrames));
+
+            animations.Add(
+                prefix + "Attack01",
+                new SpriteSheetInfo(
+                    attackWidth,
+                    attackHeight,
+                    attack01Frames));
+
+            animations.Add(
+                prefix + "Attack02",
+                new SpriteSheetInfo(
+                    attackWidth,
+                    attackHeight,
+                    attack02Frames));
+
+            animations.Add(
+                prefix + "Attack03",
+                new SpriteSheetInfo(
+                    attackWidth,
+                    attackHeight,
+                    attack03Frames));
+
+            animations.Add(
+                prefix + "Hurt",
+                new SpriteSheetInfo(
+                    hurtWidth,
+                    hurtHeight,
+                    hurtFrames));
+
+            animations.Add(
+                prefix + "Death",
+                new SpriteSheetInfo(
+                    hurtWidth,
+                    hurtHeight,
+                    deathFrames));
         }
 
-
-        // DISPOSE
+        private void ThrowIfDisposed()
+        {
+            if (_isDisposed)
+            {
+                throw new ObjectDisposedException(nameof(CharacterAnimationController));
+            }
+        }
 
         public void Dispose()
         {
@@ -247,18 +365,7 @@ namespace RoguelikeWPF.Animation
                 return;
 
             _animator.Dispose();
-
             _isDisposed = true;
-        }
-
-
-        private void ThrowIfDisposed()
-        {
-            if (_isDisposed)
-            {
-                throw new ObjectDisposedException(
-                    nameof(CharacterAnimationController));
-            }
         }
     }
 }

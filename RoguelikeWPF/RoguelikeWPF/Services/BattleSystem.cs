@@ -1,4 +1,5 @@
-﻿using RoguelikeWPF.Models;
+﻿
+using RoguelikeWPF.Models;
 using RoguelikeWPF.Models.Enums;
 using System;
 using System.Collections.Generic;
@@ -11,16 +12,39 @@ namespace RoguelikeWPF.Services
         private readonly Player _player;
         private readonly List<Enemy> _enemies;
 
-        public bool IsBattleOver => !_player.IsAlive || !_enemies.Any(enemy => enemy.IsAlive);
+        public bool IsBattleOver
+        {
+            get
+            {
+                return !_player.IsAlive ||
+                       !_enemies.Any(enemy => enemy.IsAlive);
+            }
+        }
 
-        public BattleResult Result => !_player.IsAlive ? BattleResult.PlayerLost : !_enemies.Any(enemy => enemy.IsAlive)
-                    ? BattleResult.PlayerWon : BattleResult.InProgress;
+        public BattleResult Result
+        {
+            get
+            {
+                if (!_player.IsAlive)
+                    return BattleResult.PlayerLost;
 
-        public IReadOnlyList<Enemy> AliveEnemies =>
-            _enemies
-                .Where(enemy => enemy.IsAlive)
-                .ToList()
-                .AsReadOnly();
+                if (!_enemies.Any(enemy => enemy.IsAlive))
+                    return BattleResult.PlayerWon;
+
+                return BattleResult.InProgress;
+            }
+        }
+
+        public IReadOnlyList<Enemy> AliveEnemies
+        {
+            get
+            {
+                return _enemies
+                    .Where(enemy => enemy.IsAlive)
+                    .ToList()
+                    .AsReadOnly();
+            }
+        }
 
         public BattleSystem(Player player, List<Enemy> enemies)
         {
@@ -31,59 +55,45 @@ namespace RoguelikeWPF.Services
                 throw new ArgumentNullException(nameof(enemies));
 
             if (enemies.Any(enemy => enemy == null))
-                throw new ArgumentException("Список не должен содержать null",nameof(enemies));
+            {
+                throw new ArgumentException(
+                    "Список не должен содержать null.",
+                    nameof(enemies));
+            }
 
             if (enemies.Count < 1 || enemies.Count > 3)
-                throw new ArgumentOutOfRangeException(nameof(enemies));
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(enemies),
+                    "В бою должно быть от одного до трёх противников.");
+            }
 
             _player = player;
             _enemies = new List<Enemy>(enemies);
         }
 
-        public void PlayerAttack(Enemy target)
-        {
-            if (target == null)
-                throw new ArgumentNullException(nameof(target));
-
-            if (IsBattleOver)
-                return;
-
-            if (!_enemies.Contains(target))
-                throw new ArgumentException(
-                    "Этот противник не участвует в текущем бою",
-                    nameof(target)
-                );
-
-            if (!target.IsAlive)
-                return;
-
-            _player.PerformAttack(target);
-        }
-
-        public void EnemiesAttack()
-        {
-            if (IsBattleOver)
-                return;
-
-            foreach (Enemy enemy in _enemies)
-            {
-                if (!enemy.IsAlive)
-                    continue;
-
-                enemy.PerformAttack(_player);
-
-                if (!_player.IsAlive)
-                    break;
-            }
-        }
-
-        public void ExecutePlayerAction(
+        // Начинает действие игрока.
+        // Возвращает false, если игрок заморожен или бой уже завершён.
+        public bool BeginPlayerAction(
             Enemy target = null,
             HealPotion potion = null)
         {
             if (IsBattleOver)
-                return;
+                return false;
 
+            // Замороженный игрок пропускает действие.
+            if (_player.ConsumeFreeze())
+                return false;
+
+            ExecutePlayerAction(target, potion);
+
+            return true;
+        }
+
+        private void ExecutePlayerAction(
+            Enemy target,
+            HealPotion potion)
+        {
             switch (_player.CurrentAction)
             {
                 case PlayerAction.Attack:
@@ -96,18 +106,61 @@ namespace RoguelikeWPF.Services
 
                 case PlayerAction.UseItem:
                     if (potion == null)
-                        throw new ArgumentNullException(nameof(potion));
+                    {
+                        throw new ArgumentNullException(
+                            nameof(potion));
+                    }
 
-                    _player.UsePotion(potion);
+                    if (!_player.UsePotion(potion))
+                    {
+                        throw new InvalidOperationException(
+                            "Не удалось использовать зелье.");
+                    }
+
                     break;
 
                 default:
                     throw new ArgumentOutOfRangeException(
-                        nameof(_player.CurrentAction)
-                    );
+                        nameof(_player.CurrentAction));
             }
         }
 
+        // Атака выбранного противника.
+        public void PlayerAttack(Enemy target)
+        {
+            if (target == null)
+                throw new ArgumentNullException(nameof(target));
+
+            if (IsBattleOver)
+                return;
+
+            ValidateEnemy(target);
+
+            if (!target.IsAlive)
+                return;
+
+            _player.PerformAttack(target);
+        }
+
+        // Атака одного конкретного противника.
+        // Вызывается после проигрывания его анимации атаки.
+        public void ExecuteEnemyAttack(Enemy enemy)
+        {
+            if (enemy == null)
+                throw new ArgumentNullException(nameof(enemy));
+
+            if (IsBattleOver)
+                return;
+
+            ValidateEnemy(enemy);
+
+            if (!enemy.IsAlive)
+                return;
+
+            enemy.PerformAttack(_player);
+        }
+
+        // Старый вариант полного хода без визуального разделения.
         public void ExecuteTurn(
             Enemy target = null,
             HealPotion potion = null)
@@ -115,16 +168,29 @@ namespace RoguelikeWPF.Services
             if (IsBattleOver)
                 return;
 
-            // Если игрок заморожен, он пропускает действие.
-            if (!_player.ConsumeFreeze())
-            {
-                ExecutePlayerAction(target, potion);
-            }
+            BeginPlayerAction(target, potion);
 
-            // После действия игрока атакуют живые противники.
-            if (!IsBattleOver)
+            // Берём копию списка, чтобы безопасно проверять
+            // состояние противников после каждой атаки.
+            List<Enemy> enemies = new List<Enemy>(_enemies);
+
+            foreach (Enemy enemy in enemies)
             {
-                EnemiesAttack();
+                if (IsBattleOver)
+                    break;
+
+                if (!enemy.IsAlive)
+                    continue;
+
+                ExecuteEnemyAttack(enemy);
+            }
+        }
+
+        private void ValidateEnemy(Enemy enemy)
+        {
+            if (!_enemies.Contains(enemy))
+            {
+                throw new ArgumentException("Этот противник не участвует в текущем бою.", nameof(enemy));
             }
         }
     }

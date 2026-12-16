@@ -1,7 +1,7 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Imaging;
@@ -9,16 +9,23 @@ using System.Windows.Threading;
 
 namespace RoguelikeWPF.Animation
 {
-    public class SpriteAnimator : IDisposable
+    internal sealed class SpriteAnimator : IDisposable
     {
         private readonly Image _image;
         private readonly DispatcherTimer _timer;
 
-        private List<BitmapSource> _frames;
+        private List<BitmapSource> _frames =
+            new List<BitmapSource>();
 
         private int _currentFrame;
         private bool _isLooping;
         private bool _isDisposed;
+
+        private TaskCompletionSource<bool> _completionSource;
+
+        public event EventHandler AnimationCompleted;
+
+        public bool IsPlaying => _timer.IsEnabled;
 
         public SpriteAnimator(Image image)
         {
@@ -26,8 +33,6 @@ namespace RoguelikeWPF.Animation
                 throw new ArgumentNullException(nameof(image));
 
             _image = image;
-
-            _frames = new List<BitmapSource>();
 
             _timer = new DispatcherTimer(
                 DispatcherPriority.Render,
@@ -37,40 +42,37 @@ namespace RoguelikeWPF.Animation
             _timer.Tick += OnTimerTick;
         }
 
-        // ANIMATION FROM SEPARATE PNG FRAMES
-
+        // Зацикленная или обычная анимация из отдельных кадров.
         public void PlayFrames(
             IEnumerable<BitmapSource> frames,
             TimeSpan frameInterval,
             bool loop = true)
         {
-            ThrowIfDisposed();
-
-            if (frames == null)
-                throw new ArgumentNullException(nameof(frames));
-
-            List<BitmapSource> frameList = frames.ToList();
-
-            if (frameList.Count == 0)
-                throw new ArgumentException(
-                    "Animation must contain at least one frame.");
-
-            if (frameList.Any(frame => frame == null))
-                throw new ArgumentException(
-                    "Animation contains a null frame.");
-
-            if (frameInterval <= TimeSpan.Zero)
-                throw new ArgumentOutOfRangeException(
-                    nameof(frameInterval));
-
-            _frames = frameList;
-
-            StartAnimation(frameInterval, loop);
+            StartAnimation(
+                frames,
+                frameInterval,
+                loop,
+                null);
         }
 
+        // Одноразовая анимация с ожиданием завершения.
+        public Task PlayFramesAsync(
+            IEnumerable<BitmapSource> frames,
+            TimeSpan frameInterval)
+        {
+            TaskCompletionSource<bool> completion =
+                new TaskCompletionSource<bool>();
 
-        // ANIMATION FROM HORIZONTAL SPRITE SHEET
+            StartAnimation(
+                frames,
+                frameInterval,
+                false,
+                completion);
 
+            return completion.Task;
+        }
+
+        // Зацикленная или обычная анимация из спрайт-листа.
         public void PlaySpriteSheet(
             BitmapSource spriteSheet,
             int frameWidth,
@@ -79,27 +81,62 @@ namespace RoguelikeWPF.Animation
             TimeSpan frameInterval,
             bool loop = true)
         {
+            List<BitmapSource> frames = SplitSpriteSheet(
+                spriteSheet,
+                frameWidth,
+                frameHeight,
+                frameCount);
+
+            PlayFrames(frames, frameInterval, loop);
+        }
+
+        // Одноразовая анимация спрайт-листа.
+        public Task PlaySpriteSheetAsync(
+            BitmapSource spriteSheet,
+            int frameWidth,
+            int frameHeight,
+            int frameCount,
+            TimeSpan frameInterval)
+        {
+            List<BitmapSource> frames = SplitSpriteSheet(
+                spriteSheet,
+                frameWidth,
+                frameHeight,
+                frameCount);
+
+            return PlayFramesAsync(frames, frameInterval);
+        }
+
+        private List<BitmapSource> SplitSpriteSheet(
+            BitmapSource spriteSheet,
+            int frameWidth,
+            int frameHeight,
+            int frameCount)
+        {
             ThrowIfDisposed();
+            VerifyDispatcherAccess();
 
             if (spriteSheet == null)
                 throw new ArgumentNullException(nameof(spriteSheet));
 
-            if (frameWidth <= 0 || frameHeight <= 0)
-                throw new ArgumentOutOfRangeException(
-                    nameof(frameWidth));
+            if (frameWidth <= 0)
+                throw new ArgumentOutOfRangeException(nameof(frameWidth));
+
+            if (frameHeight <= 0)
+                throw new ArgumentOutOfRangeException(nameof(frameHeight));
 
             if (frameCount <= 0)
-                throw new ArgumentOutOfRangeException(
-                    nameof(frameCount));
+                throw new ArgumentOutOfRangeException(nameof(frameCount));
 
-            if (frameCount > spriteSheet.PixelWidth / frameWidth ||
-                frameHeight > spriteSheet.PixelHeight)
+            if (frameHeight > spriteSheet.PixelHeight ||
+                frameCount > spriteSheet.PixelWidth / frameWidth)
             {
                 throw new ArgumentException(
-                    "Sprite sheet dimensions do not match frame settings.");
+                    "Размеры спрайт-листа не соответствуют параметрам кадров.");
             }
 
-            List<BitmapSource> frames = new List<BitmapSource>();
+            List<BitmapSource> frames =
+                new List<BitmapSource>(frameCount);
 
             for (int i = 0; i < frameCount; i++)
             {
@@ -117,34 +154,64 @@ namespace RoguelikeWPF.Animation
                 frames.Add(frame);
             }
 
-            PlayFrames(frames, frameInterval, loop);
+            return frames;
         }
 
-
-        // START ANIMATION
-
         private void StartAnimation(
+            IEnumerable<BitmapSource> frames,
             TimeSpan frameInterval,
-            bool loop)
+            bool loop,
+            TaskCompletionSource<bool> completion)
         {
-            _timer.Stop();
+            ThrowIfDisposed();
+            VerifyDispatcherAccess();
 
+            if (frames == null)
+                throw new ArgumentNullException(nameof(frames));
+
+            if (frameInterval <= TimeSpan.Zero)
+                throw new ArgumentOutOfRangeException(nameof(frameInterval));
+
+            List<BitmapSource> frameList = frames.ToList();
+
+            if (frameList.Count == 0)
+                throw new ArgumentException(
+                    "Анимация должна содержать хотя бы один кадр.");
+
+            if (frameList.Any(frame => frame == null))
+                throw new ArgumentException(
+                    "Анимация содержит пустой кадр.");
+
+            StopCurrentAnimation(true);
+
+            _frames = frameList;
             _currentFrame = 0;
             _isLooping = loop;
+            _completionSource = completion;
 
             _timer.Interval = frameInterval;
 
             _image.Source = _frames[0];
 
-            if (_frames.Count > 1)
-                _timer.Start();
+            if (_frames.Count == 1)
+            {
+                if (!_isLooping)
+                    CompleteAnimation();
+
+                return;
+            }
+
+            _timer.Start();
         }
-
-
-        // CHANGE FRAME
 
         private void OnTimerTick(object sender, EventArgs e)
         {
+            if (_frames.Count == 0)
+            {
+                StopCurrentAnimation(false);
+                return;
+            }
+
             int nextFrame = _currentFrame + 1;
 
             if (nextFrame >= _frames.Count)
@@ -155,24 +222,36 @@ namespace RoguelikeWPF.Animation
                 }
                 else
                 {
-                    _timer.Stop();
+                    // Последний кадр уже отображался целый интервал.
+                    CompleteAnimation();
                     return;
                 }
             }
 
             _currentFrame = nextFrame;
-
             _image.Source = _frames[_currentFrame];
         }
 
+        private void CompleteAnimation()
+        {
+            _timer.Stop();
 
-        // STOP ANIMATION
+            TaskCompletionSource<bool> completion =
+                _completionSource;
+
+            _completionSource = null;
+
+            completion?.TrySetResult(true);
+
+            AnimationCompleted?.Invoke(this, EventArgs.Empty);
+        }
 
         public void Stop(bool reset = false)
         {
             ThrowIfDisposed();
+            VerifyDispatcherAccess();
 
-            _timer.Stop();
+            StopCurrentAnimation(true);
 
             if (reset && _frames.Count > 0)
             {
@@ -181,8 +260,36 @@ namespace RoguelikeWPF.Animation
             }
         }
 
+        private void StopCurrentAnimation(bool cancelAwaiter)
+        {
+            _timer.Stop();
 
-        // DISPOSE
+            TaskCompletionSource<bool> completion =
+                _completionSource;
+
+            _completionSource = null;
+
+            if (cancelAwaiter)
+                completion?.TrySetCanceled();
+        }
+
+        private void VerifyDispatcherAccess()
+        {
+            if (!_image.Dispatcher.CheckAccess())
+            {
+                throw new InvalidOperationException(
+                    "Анимации должны запускаться из UI-потока WPF.");
+            }
+        }
+
+        private void ThrowIfDisposed()
+        {
+            if (_isDisposed)
+            {
+                throw new ObjectDisposedException(
+                    nameof(SpriteAnimator));
+            }
+        }
 
         public void Dispose()
         {
@@ -192,15 +299,12 @@ namespace RoguelikeWPF.Animation
             _timer.Stop();
             _timer.Tick -= OnTimerTick;
 
+            _completionSource?.TrySetCanceled();
+            _completionSource = null;
+
+            _frames.Clear();
+
             _isDisposed = true;
-        }
-
-
-        private void ThrowIfDisposed()
-        {
-            if (_isDisposed)
-                throw new ObjectDisposedException(
-                    nameof(SpriteAnimator));
         }
     }
 }
