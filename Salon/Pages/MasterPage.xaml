@@ -1,0 +1,21 @@
+﻿<Page x:Class="CosmoLozha.Pages.MasterPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{StaticResource PageBackground}">
+    <DockPanel Margin="20">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="Кабинет мастера" FontSize="26" FontWeight="Bold" Foreground="{StaticResource MainGreen}"/>
+            <Button Content="Назад" Click="Back_Click"/>
+        </StackPanel>
+        <TabControl>
+            <TabItem Header="Мои записи">
+                <DataGrid x:Name="AppointmentsGrid" AutoGenerateColumns="True" IsReadOnly="True"
+                          MouseDoubleClick="AppointmentsGrid_MouseDoubleClick"/>
+            </TabItem>
+            <TabItem Header="Мои услуги">
+                <ListBox x:Name="ServicesList" SelectionMode="Multiple" DisplayMemberPath="Name"/>
+            </TabItem>
+        </TabControl>
+        <Button DockPanel.Dock="Bottom" Content="Сохранить список услуг" Click="SaveServices_Click"/>
+    </DockPanel>
+</Page>

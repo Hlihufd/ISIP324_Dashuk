@@ -1,35 +1,77 @@
 ﻿<Page x:Class="CosmoLozha.Pages.ProductsPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      Background="{StaticResource PageBackground}">
+      Title="Каталог">
 
-    <Grid Margin="25">
-
+    <Grid Background="{StaticResource PageBackground}" Margin="20">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <TextBlock Text="Каталог косметики"
-                   FontSize="30"
+                   FontSize="28"
                    FontWeight="Bold"
                    Foreground="{StaticResource MainGreen}"
-                   HorizontalAlignment="Center"/>
+                   Margin="0,0,0,20"/>
 
-        <TextBlock Grid.Row="1"
-                   Text="Каталог товаров будет добавлен на следующем этапе."
-                   FontSize="18"
-                   Foreground="{StaticResource TextColor}"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center"/>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,15">
+            <TextBox x:Name="SearchBox"
+                     Width="280"
+                     Height="38"
+                     VerticalContentAlignment="Center"
+                     ToolTip="Поиск по названию"
+                     TextChanged="SearchBox_TextChanged"/>
 
-        <Button Grid.Row="2"
+            <ComboBox x:Name="CategoryBox"
+                      Width="190"
+                      Height="38"
+                      Margin="10,5"
+                      VerticalContentAlignment="Center"
+                      SelectionChanged="CategoryBox_SelectionChanged"/>
+
+            <ComboBox x:Name="SortBox"
+                      Width="190"
+                      Height="38"
+                      Margin="5"
+                      VerticalContentAlignment="Center"
+                      SelectionChanged="SortBox_SelectionChanged">
+                <ComboBoxItem Content="По названию"/>
+                <ComboBoxItem Content="Сначала дешевле"/>
+                <ComboBoxItem Content="Сначала дороже"/>
+                <ComboBoxItem Content="По рейтингу"/>
+            </ComboBox>
+        </StackPanel>
+
+        <DataGrid x:Name="ProductsGrid"
+                  Grid.Row="2"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  HeadersVisibility="Column"
+                  RowHeight="42"
+                  FontSize="14"
+                  Background="White"
+                  BorderBrush="{StaticResource AccentGreen}"
+                  AlternatingRowBackground="#F1F6ED">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="2*"/>
+                <DataGridTextColumn Header="Категория" Binding="{Binding Category}" Width="*"/>
+                <DataGridTextColumn Header="Производитель" Binding="{Binding Manufacturer}" Width="*"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding Price}" Width="100"/>
+                <DataGridTextColumn Header="Скидка" Binding="{Binding Discount}" Width="90"/>
+                <DataGridTextColumn Header="Рейтинг" Binding="{Binding Rating}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button Grid.Row="3"
                 Content="Назад"
-                Width="150"
-                HorizontalAlignment="Center"
+                Width="120"
+                HorizontalAlignment="Left"
+                Margin="0,15,0,0"
                 Click="Back_Click"/>
-
     </Grid>
-
 </Page>

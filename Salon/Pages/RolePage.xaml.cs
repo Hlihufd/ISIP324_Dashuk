@@ -1,59 +1,39 @@
-﻿using System.Windows;
-using System.Windows.Controls;
+﻿// ЗАМЕНА существующего RolePage.xaml.cs
 using CosmoLozha.Data;
+using System.Windows;
+using System.Windows.Controls;
 
 namespace CosmoLozha.Pages
 {
     public partial class RolePage : Page
     {
-        public RolePage(string role)
+        private string role;
+
+        public RolePage(string userRole)
         {
             InitializeComponent();
-
-            UserNameText.Text = Session.CurrentUser.FullName;
-
-            switch (role)
-            {
-                case "Клиент":
-                    RoleTitle.Text = "Личный кабинет клиента";
-                    InfoText.Text =
-                        "Здесь будут находиться ваши записи на услуги " +
-                        "и история заказов косметики.";
-                    break;
-
-                case "Мастер":
-                    RoleTitle.Text = "Кабинет мастера";
-                    InfoText.Text =
-                        "Здесь будут находиться ваши записи " +
-                        "и список оказываемых услуг.";
-                    break;
-
-                case "Менеджер":
-                    RoleTitle.Text = "Панель менеджера";
-                    InfoText.Text =
-                        "Здесь будет управление записями, заказами, " +
-                        "товарами, производителями и услугами.";
-                    break;
-
-                case "Администратор":
-                    RoleTitle.Text = "Панель администратора";
-                    InfoText.Text =
-                        "Здесь будет управление пользователями " +
-                        "и их ролями.";
-                    break;
-            }
+            role = userRole;
+            TitleText.Text = "Личный кабинет: " + role;
         }
 
         private void Back_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.GoBack();
+            if (NavigationService != null && NavigationService.CanGoBack) NavigationService.GoBack();
+            else NavigationService.Navigate(new HomePage());
         }
 
         private void Logout_Click(object sender, RoutedEventArgs e)
         {
             Session.CurrentUser = null;
-
             NavigationService.Navigate(new HomePage());
+        }
+
+        private void OpenCabinet_Click(object sender, RoutedEventArgs e)
+        {
+            if (role == "Клиент") NavigationService.Navigate(new ClientAccountPage());
+            else if (role == "Мастер") NavigationService.Navigate(new MasterPage());
+            else if (role == "Менеджер") NavigationService.Navigate(new ManagerPage());
+            else if (role == "Администратор") NavigationService.Navigate(new AdminPage());
         }
     }
 }

@@ -16,7 +16,7 @@
 
             <DockPanel>
 
-                <TextBlock Text="Космическая ложа"
+                <TextBlock Text="Космическая рожа"
                            Foreground="White"
                            FontSize="26"
                            FontWeight="Bold"

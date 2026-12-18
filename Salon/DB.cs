@@ -1,7 +1,9 @@
-﻿namespace CosmoLozha
+﻿using Salon;
+
+namespace CosmoLozha
 {
     public class DB
     {
-        public static CosmoLozhaEntities2 Context = new CosmoLozhaEntities2();
+        public static CosmoLozhaEntities3 Context = new CosmoLozhaEntities3();
     }
 }

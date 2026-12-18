@@ -1,0 +1,26 @@
+﻿<Page x:Class="CosmoLozha.Pages.AdminPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{StaticResource PageBackground}">
+    <DockPanel Margin="20">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="Администрирование пользователей" FontSize="26" FontWeight="Bold" Foreground="{StaticResource MainGreen}"/>
+            <Button Content="Назад" Click="Back_Click"/>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
+            <TextBox x:Name="NameBox" Width="170" ToolTip="ФИО"/>
+            <TextBox x:Name="PhoneBox" Width="130" ToolTip="Телефон"/>
+            <TextBox x:Name="LoginBox" Width="120" ToolTip="Логин"/>
+            <ComboBox x:Name="RoleBox" Width="150">
+                <ComboBoxItem Content="Клиент"/>
+                <ComboBoxItem Content="Мастер"/>
+                <ComboBoxItem Content="Менеджер"/>
+                <ComboBoxItem Content="Администратор"/>
+            </ComboBox>
+            <Button Content="Добавить" Click="Add_Click"/>
+            <Button Content="Изменить роль" Click="ChangeRole_Click"/>
+            <Button Content="Активность" Click="Toggle_Click"/>
+        </StackPanel>
+        <DataGrid x:Name="UsersGrid" AutoGenerateColumns="True" IsReadOnly="True"/>
+    </DockPanel>
+</Page>

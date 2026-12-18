@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace CosmoLozha
+namespace Salon
 {
     using System;
     using System.Collections.Generic;

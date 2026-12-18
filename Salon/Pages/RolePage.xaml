@@ -53,6 +53,7 @@
             <Button Content="Выйти"
                     Width="120"
                     Click="Logout_Click"/>
+            
 
         </StackPanel>
 

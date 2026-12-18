@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-  <EntityContainerMapping StorageEntityContainer="Хранилище CosmoLozhaModelContainer" CdmEntityContainer="CosmoLozhaEntities1">
+  <EntityContainerMapping StorageEntityContainer="Хранилище CosmoLozhaModelContainer" CdmEntityContainer="CosmoLozhaEntities3">
     <EntitySetMapping Name="Appointments">
       <EntityTypeMapping TypeName="CosmoLozhaModel.Appointments">
         <MappingFragment StoreEntitySet="Appointments">
@@ -109,11 +109,11 @@
       </EntityTypeMapping>
     </EntitySetMapping>
     <AssociationSetMapping Name="MasterServices" TypeName="CosmoLozhaModel.MasterServices" StoreEntitySet="MasterServices">
-      <EndProperty Name="Users">
-        <ScalarProperty Name="UserId" ColumnName="MasterId" />
-      </EndProperty>
       <EndProperty Name="Services">
         <ScalarProperty Name="ServiceId" ColumnName="ServiceId" />
+      </EndProperty>
+      <EndProperty Name="Users">
+        <ScalarProperty Name="UserId" ColumnName="MasterId" />
       </EndProperty>
     </AssociationSetMapping>
   </EntityContainerMapping>

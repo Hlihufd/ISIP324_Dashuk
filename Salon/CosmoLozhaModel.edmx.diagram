@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="d0970fccc7074f82adb213834a84f762" Name="Diagram1">
+        <EntityTypeShape EntityType="CosmoLozhaModel.Appointments" Width="1.5" PointX="5.25" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="CosmoLozhaModel.Manufacturers" Width="1.5" PointX="3" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CosmoLozhaModel.OrderItems" Width="1.5" PointX="7.5" PointY="9.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="CosmoLozhaModel.Orders" Width="1.5" PointX="5.25" PointY="9.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="CosmoLozhaModel.Products" Width="1.5" PointX="5.25" PointY="17.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="CosmoLozhaModel.ProductTypes" Width="1.5" PointX="3" PointY="19.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="CosmoLozhaModel.Reviews" Width="1.5" PointX="5.25" PointY="13.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="CosmoLozhaModel.Services" Width="1.5" PointX="0.75" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CosmoLozhaModel.Users" Width="1.5" PointX="3" PointY="9.125" IsExpanded="true" />
+        <AssociationConnector Association="CosmoLozhaModel.FK_Appointments_Client" ManuallyRouted="false" />
+        <AssociationConnector Association="CosmoLozhaModel.FK_Appointments_Master" ManuallyRouted="false" />
+        <AssociationConnector Association="CosmoLozhaModel.FK_Appointments_Service" ManuallyRouted="false" />
+        <AssociationConnector Association="CosmoLozhaModel.FK_Products_Manufacturers" ManuallyRouted="false" />
+        <AssociationConnector Association="CosmoLozhaModel.FK_OrderItems_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="CosmoLozhaModel.FK_OrderItems_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="CosmoLozhaModel.FK_Orders_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="CosmoLozhaModel.FK_Products_ProductTypes" ManuallyRouted="false" />
+        <AssociationConnector Association="CosmoLozhaModel.FK_Reviews_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="CosmoLozhaModel.FK_Reviews_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="CosmoLozhaModel.MasterServices" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -14,9 +14,9 @@
     <Property Name="Comment" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
     <Property Name="Status" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
     <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="7" />
-    <NavigationProperty Name="Users" Relationship="Self.FK__Appointme__Clien__6EF57B66" FromRole="Appointments" ToRole="Users" />
-    <NavigationProperty Name="Users1" Relationship="Self.FK__Appointme__Maste__6FE99F9F" FromRole="Appointments" ToRole="Users" />
-    <NavigationProperty Name="Services" Relationship="Self.FK__Appointme__Servi__70DDC3D8" FromRole="Appointments" ToRole="Services" />
+    <NavigationProperty Name="Users" Relationship="Self.FK_Appointments_Client" FromRole="Appointments" ToRole="Users" />
+    <NavigationProperty Name="Users1" Relationship="Self.FK_Appointments_Master" FromRole="Appointments" ToRole="Users" />
+    <NavigationProperty Name="Services" Relationship="Self.FK_Appointments_Service" FromRole="Appointments" ToRole="Services" />
   </EntityType>
   <EntityType Name="Manufacturers">
     <Key>
@@ -24,7 +24,7 @@
     </Key>
     <Property Name="ManufacturerId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
     <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
-    <NavigationProperty Name="Products" Relationship="Self.FK__Products__Manufa__60A75C0F" FromRole="Manufacturers" ToRole="Products" />
+    <NavigationProperty Name="Products" Relationship="Self.FK_Products_Manufacturers" FromRole="Manufacturers" ToRole="Products" />
   </EntityType>
   <EntityType Name="OrderItems">
     <Key>
@@ -35,8 +35,8 @@
     <Property Name="ProductId" Type="Int32" Nullable="false" />
     <Property Name="Quantity" Type="Int32" Nullable="false" />
     <Property Name="Price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
-    <NavigationProperty Name="Orders" Relationship="Self.FK__OrderItem__Order__7C4F7684" FromRole="OrderItems" ToRole="Orders" />
-    <NavigationProperty Name="Products" Relationship="Self.FK__OrderItem__Produ__7D439ABD" FromRole="OrderItems" ToRole="Products" />
+    <NavigationProperty Name="Orders" Relationship="Self.FK_OrderItems_Orders" FromRole="OrderItems" ToRole="Orders" />
+    <NavigationProperty Name="Products" Relationship="Self.FK_OrderItems_Products" FromRole="OrderItems" ToRole="Products" />
   </EntityType>
   <EntityType Name="Orders">
     <Key>
@@ -49,8 +49,8 @@
     <Property Name="PaymentMethod" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
     <Property Name="Status" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
     <Property Name="TotalPrice" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
-    <NavigationProperty Name="OrderItems" Relationship="Self.FK__OrderItem__Order__7C4F7684" FromRole="Orders" ToRole="OrderItems" />
-    <NavigationProperty Name="Users" Relationship="Self.FK__Orders__ClientId__778AC167" FromRole="Orders" ToRole="Users" />
+    <NavigationProperty Name="OrderItems" Relationship="Self.FK_OrderItems_Orders" FromRole="Orders" ToRole="OrderItems" />
+    <NavigationProperty Name="Users" Relationship="Self.FK_Orders_Users" FromRole="Orders" ToRole="Users" />
   </EntityType>
   <EntityType Name="Products">
     <Key>
@@ -64,10 +64,10 @@
     <Property Name="ManufacturerId" Type="Int32" Nullable="false" />
     <Property Name="ProductTypeId" Type="Int32" Nullable="false" />
     <Property Name="IsActive" Type="Boolean" Nullable="false" />
-    <NavigationProperty Name="Manufacturers" Relationship="Self.FK__Products__Manufa__60A75C0F" FromRole="Products" ToRole="Manufacturers" />
-    <NavigationProperty Name="OrderItems" Relationship="Self.FK__OrderItem__Produ__7D439ABD" FromRole="Products" ToRole="OrderItems" />
-    <NavigationProperty Name="ProductTypes" Relationship="Self.FK__Products__Produc__619B8048" FromRole="Products" ToRole="ProductTypes" />
-    <NavigationProperty Name="Reviews" Relationship="Self.FK__Reviews__Product__68487DD7" FromRole="Products" ToRole="Reviews" />
+    <NavigationProperty Name="Manufacturers" Relationship="Self.FK_Products_Manufacturers" FromRole="Products" ToRole="Manufacturers" />
+    <NavigationProperty Name="OrderItems" Relationship="Self.FK_OrderItems_Products" FromRole="Products" ToRole="OrderItems" />
+    <NavigationProperty Name="ProductTypes" Relationship="Self.FK_Products_ProductTypes" FromRole="Products" ToRole="ProductTypes" />
+    <NavigationProperty Name="Reviews" Relationship="Self.FK_Reviews_Products" FromRole="Products" ToRole="Reviews" />
   </EntityType>
   <EntityType Name="ProductTypes">
     <Key>
@@ -75,7 +75,7 @@
     </Key>
     <Property Name="ProductTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
     <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
-    <NavigationProperty Name="Products" Relationship="Self.FK__Products__Produc__619B8048" FromRole="ProductTypes" ToRole="Products" />
+    <NavigationProperty Name="Products" Relationship="Self.FK_Products_ProductTypes" FromRole="ProductTypes" ToRole="Products" />
   </EntityType>
   <EntityType Name="Reviews">
     <Key>
@@ -87,8 +87,8 @@
     <Property Name="Rating" Type="Byte" Nullable="false" />
     <Property Name="Comment" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
     <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="7" />
-    <NavigationProperty Name="Products" Relationship="Self.FK__Reviews__Product__68487DD7" FromRole="Reviews" ToRole="Products" />
-    <NavigationProperty Name="Users" Relationship="Self.FK__Reviews__UserId__693CA210" FromRole="Reviews" ToRole="Users" />
+    <NavigationProperty Name="Products" Relationship="Self.FK_Reviews_Products" FromRole="Reviews" ToRole="Products" />
+    <NavigationProperty Name="Users" Relationship="Self.FK_Reviews_Users" FromRole="Reviews" ToRole="Users" />
   </EntityType>
   <EntityType Name="Services">
     <Key>
@@ -100,7 +100,7 @@
     <Property Name="Price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
     <Property Name="DurationMinutes" Type="Int32" Nullable="false" />
     <Property Name="IsActive" Type="Boolean" Nullable="false" />
-    <NavigationProperty Name="Appointments" Relationship="Self.FK__Appointme__Servi__70DDC3D8" FromRole="Services" ToRole="Appointments" />
+    <NavigationProperty Name="Appointments" Relationship="Self.FK_Appointments_Service" FromRole="Services" ToRole="Appointments" />
     <NavigationProperty Name="Users" Relationship="Self.MasterServices" FromRole="Services" ToRole="Users" />
   </EntityType>
   <EntityType Name="Users">
@@ -114,13 +114,13 @@
     <Property Name="PasswordHash" Type="String" MaxLength="256" FixedLength="false" Unicode="true" Nullable="false" />
     <Property Name="Role" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
     <Property Name="IsActive" Type="Boolean" Nullable="false" />
-    <NavigationProperty Name="Appointments" Relationship="Self.FK__Appointme__Clien__6EF57B66" FromRole="Users" ToRole="Appointments" />
-    <NavigationProperty Name="Appointments1" Relationship="Self.FK__Appointme__Maste__6FE99F9F" FromRole="Users" ToRole="Appointments" />
-    <NavigationProperty Name="Orders" Relationship="Self.FK__Orders__ClientId__778AC167" FromRole="Users" ToRole="Orders" />
-    <NavigationProperty Name="Reviews" Relationship="Self.FK__Reviews__UserId__693CA210" FromRole="Users" ToRole="Reviews" />
+    <NavigationProperty Name="Appointments" Relationship="Self.FK_Appointments_Client" FromRole="Users" ToRole="Appointments" />
+    <NavigationProperty Name="Appointments1" Relationship="Self.FK_Appointments_Master" FromRole="Users" ToRole="Appointments" />
+    <NavigationProperty Name="Orders" Relationship="Self.FK_Orders_Users" FromRole="Users" ToRole="Orders" />
+    <NavigationProperty Name="Reviews" Relationship="Self.FK_Reviews_Users" FromRole="Users" ToRole="Reviews" />
     <NavigationProperty Name="Services" Relationship="Self.MasterServices" FromRole="Users" ToRole="Services" />
   </EntityType>
-  <Association Name="FK__Appointme__Clien__6EF57B66">
+  <Association Name="FK_Appointments_Client">
     <End Role="Users" Type="Self.Users" Multiplicity="1" />
     <End Role="Appointments" Type="Self.Appointments" Multiplicity="*" />
     <ReferentialConstraint>
@@ -132,7 +132,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__Appointme__Maste__6FE99F9F">
+  <Association Name="FK_Appointments_Master">
     <End Role="Users" Type="Self.Users" Multiplicity="1" />
     <End Role="Appointments" Type="Self.Appointments" Multiplicity="*" />
     <ReferentialConstraint>
@@ -144,7 +144,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__Appointme__Servi__70DDC3D8">
+  <Association Name="FK_Appointments_Service">
     <End Role="Services" Type="Self.Services" Multiplicity="1" />
     <End Role="Appointments" Type="Self.Appointments" Multiplicity="*" />
     <ReferentialConstraint>
@@ -156,7 +156,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__Products__Manufa__60A75C0F">
+  <Association Name="FK_Products_Manufacturers">
     <End Role="Manufacturers" Type="Self.Manufacturers" Multiplicity="1" />
     <End Role="Products" Type="Self.Products" Multiplicity="*" />
     <ReferentialConstraint>
@@ -168,7 +168,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__OrderItem__Order__7C4F7684">
+  <Association Name="FK_OrderItems_Orders">
     <End Role="Orders" Type="Self.Orders" Multiplicity="1" />
     <End Role="OrderItems" Type="Self.OrderItems" Multiplicity="*" />
     <ReferentialConstraint>
@@ -180,7 +180,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__OrderItem__Produ__7D439ABD">
+  <Association Name="FK_OrderItems_Products">
     <End Role="Products" Type="Self.Products" Multiplicity="1" />
     <End Role="OrderItems" Type="Self.OrderItems" Multiplicity="*" />
     <ReferentialConstraint>
@@ -192,7 +192,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__Orders__ClientId__778AC167">
+  <Association Name="FK_Orders_Users">
     <End Role="Users" Type="Self.Users" Multiplicity="1" />
     <End Role="Orders" Type="Self.Orders" Multiplicity="*" />
     <ReferentialConstraint>
@@ -204,7 +204,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__Products__Produc__619B8048">
+  <Association Name="FK_Products_ProductTypes">
     <End Role="ProductTypes" Type="Self.ProductTypes" Multiplicity="1" />
     <End Role="Products" Type="Self.Products" Multiplicity="*" />
     <ReferentialConstraint>
@@ -216,7 +216,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__Reviews__Product__68487DD7">
+  <Association Name="FK_Reviews_Products">
     <End Role="Products" Type="Self.Products" Multiplicity="1" />
     <End Role="Reviews" Type="Self.Reviews" Multiplicity="*" />
     <ReferentialConstraint>
@@ -228,7 +228,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__Reviews__UserId__693CA210">
+  <Association Name="FK_Reviews_Users">
     <End Role="Users" Type="Self.Users" Multiplicity="1" />
     <End Role="Reviews" Type="Self.Reviews" Multiplicity="*" />
     <ReferentialConstraint>
@@ -241,10 +241,10 @@
     </ReferentialConstraint>
   </Association>
   <Association Name="MasterServices">
-    <End Role="Users" Type="Self.Users" Multiplicity="*" />
     <End Role="Services" Type="Self.Services" Multiplicity="*" />
+    <End Role="Users" Type="Self.Users" Multiplicity="*" />
   </Association>
-  <EntityContainer Name="CosmoLozhaEntities1" annotation:LazyLoadingEnabled="true">
+  <EntityContainer Name="CosmoLozhaEntities3" annotation:LazyLoadingEnabled="true">
     <EntitySet Name="Appointments" EntityType="Self.Appointments" />
     <EntitySet Name="Manufacturers" EntityType="Self.Manufacturers" />
     <EntitySet Name="OrderItems" EntityType="Self.OrderItems" />
@@ -254,49 +254,49 @@
     <EntitySet Name="Reviews" EntityType="Self.Reviews" />
     <EntitySet Name="Services" EntityType="Self.Services" />
     <EntitySet Name="Users" EntityType="Self.Users" />
-    <AssociationSet Name="FK__Appointme__Clien__6EF57B66" Association="Self.FK__Appointme__Clien__6EF57B66">
+    <AssociationSet Name="FK_Appointments_Client" Association="Self.FK_Appointments_Client">
       <End Role="Users" EntitySet="Users" />
       <End Role="Appointments" EntitySet="Appointments" />
     </AssociationSet>
-    <AssociationSet Name="FK__Appointme__Maste__6FE99F9F" Association="Self.FK__Appointme__Maste__6FE99F9F">
+    <AssociationSet Name="FK_Appointments_Master" Association="Self.FK_Appointments_Master">
       <End Role="Users" EntitySet="Users" />
       <End Role="Appointments" EntitySet="Appointments" />
     </AssociationSet>
-    <AssociationSet Name="FK__Appointme__Servi__70DDC3D8" Association="Self.FK__Appointme__Servi__70DDC3D8">
+    <AssociationSet Name="FK_Appointments_Service" Association="Self.FK_Appointments_Service">
       <End Role="Services" EntitySet="Services" />
       <End Role="Appointments" EntitySet="Appointments" />
     </AssociationSet>
-    <AssociationSet Name="FK__Products__Manufa__60A75C0F" Association="Self.FK__Products__Manufa__60A75C0F">
+    <AssociationSet Name="FK_Products_Manufacturers" Association="Self.FK_Products_Manufacturers">
       <End Role="Manufacturers" EntitySet="Manufacturers" />
       <End Role="Products" EntitySet="Products" />
     </AssociationSet>
-    <AssociationSet Name="FK__OrderItem__Order__7C4F7684" Association="Self.FK__OrderItem__Order__7C4F7684">
+    <AssociationSet Name="FK_OrderItems_Orders" Association="Self.FK_OrderItems_Orders">
       <End Role="Orders" EntitySet="Orders" />
       <End Role="OrderItems" EntitySet="OrderItems" />
     </AssociationSet>
-    <AssociationSet Name="FK__OrderItem__Produ__7D439ABD" Association="Self.FK__OrderItem__Produ__7D439ABD">
+    <AssociationSet Name="FK_OrderItems_Products" Association="Self.FK_OrderItems_Products">
       <End Role="Products" EntitySet="Products" />
       <End Role="OrderItems" EntitySet="OrderItems" />
     </AssociationSet>
-    <AssociationSet Name="FK__Orders__ClientId__778AC167" Association="Self.FK__Orders__ClientId__778AC167">
+    <AssociationSet Name="FK_Orders_Users" Association="Self.FK_Orders_Users">
       <End Role="Users" EntitySet="Users" />
       <End Role="Orders" EntitySet="Orders" />
     </AssociationSet>
-    <AssociationSet Name="FK__Products__Produc__619B8048" Association="Self.FK__Products__Produc__619B8048">
+    <AssociationSet Name="FK_Products_ProductTypes" Association="Self.FK_Products_ProductTypes">
       <End Role="ProductTypes" EntitySet="ProductTypes" />
       <End Role="Products" EntitySet="Products" />
     </AssociationSet>
-    <AssociationSet Name="FK__Reviews__Product__68487DD7" Association="Self.FK__Reviews__Product__68487DD7">
+    <AssociationSet Name="FK_Reviews_Products" Association="Self.FK_Reviews_Products">
       <End Role="Products" EntitySet="Products" />
       <End Role="Reviews" EntitySet="Reviews" />
     </AssociationSet>
-    <AssociationSet Name="FK__Reviews__UserId__693CA210" Association="Self.FK__Reviews__UserId__693CA210">
+    <AssociationSet Name="FK_Reviews_Users" Association="Self.FK_Reviews_Users">
       <End Role="Users" EntitySet="Users" />
       <End Role="Reviews" EntitySet="Reviews" />
     </AssociationSet>
     <AssociationSet Name="MasterServices" Association="Self.MasterServices">
-      <End Role="Users" EntitySet="Users" />
       <End Role="Services" EntitySet="Services" />
+      <End Role="Users" EntitySet="Users" />
     </AssociationSet>
   </EntityContainer>
 </Schema>

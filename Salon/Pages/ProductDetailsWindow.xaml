@@ -1,0 +1,16 @@
+﻿<Window x:Class="CosmoLozha.Pages.ProductDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Информация о товаре" Height="430" Width="500" WindowStartupLocation="CenterOwner"
+        Background="{StaticResource PageBackground}">
+    <StackPanel Margin="22">
+        <TextBlock x:Name="NameText" FontSize="25" FontWeight="Bold" Foreground="{StaticResource MainGreen}"/>
+        <TextBlock x:Name="DescriptionText" TextWrapping="Wrap" Margin="0,12"/>
+        <TextBlock x:Name="ManufacturerText"/>
+        <TextBlock x:Name="TypeText"/>
+        <TextBlock x:Name="PriceText" FontSize="18" Margin="0,12"/>
+        <TextBlock x:Name="RatingText"/>
+        <Button Content="Добавить в корзину" Click="Add_Click"/>
+        <Button Content="Закрыть" Click="Close_Click"/>
+    </StackPanel>
+</Window>

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Schema Namespace="Хранилище CosmoLozhaModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+<Schema Namespace="Хранилище CosmoLozhaModel" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
   <EntityType Name="Appointments">
     <Key>
       <PropertyRef Name="AppointmentId" />
@@ -106,7 +106,7 @@
     <Property Name="Role" Type="nvarchar" MaxLength="30" Nullable="false" />
     <Property Name="IsActive" Type="bit" Nullable="false" />
   </EntityType>
-  <Association Name="FK__Appointme__Clien__6EF57B66">
+  <Association Name="FK_Appointments_Client">
     <End Role="Users" Type="Self.Users" Multiplicity="1" />
     <End Role="Appointments" Type="Self.Appointments" Multiplicity="*" />
     <ReferentialConstraint>
@@ -118,7 +118,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__Appointme__Maste__6FE99F9F">
+  <Association Name="FK_Appointments_Master">
     <End Role="Users" Type="Self.Users" Multiplicity="1" />
     <End Role="Appointments" Type="Self.Appointments" Multiplicity="*" />
     <ReferentialConstraint>
@@ -130,7 +130,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__Appointme__Servi__70DDC3D8">
+  <Association Name="FK_Appointments_Service">
     <End Role="Services" Type="Self.Services" Multiplicity="1" />
     <End Role="Appointments" Type="Self.Appointments" Multiplicity="*" />
     <ReferentialConstraint>
@@ -142,19 +142,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__MasterSer__Maste__5AEE82B9">
-    <End Role="Users" Type="Self.Users" Multiplicity="1" />
-    <End Role="MasterServices" Type="Self.MasterServices" Multiplicity="*" />
-    <ReferentialConstraint>
-      <Principal Role="Users">
-        <PropertyRef Name="UserId" />
-      </Principal>
-      <Dependent Role="MasterServices">
-        <PropertyRef Name="MasterId" />
-      </Dependent>
-    </ReferentialConstraint>
-  </Association>
-  <Association Name="FK__MasterSer__Servi__5BE2A6F2">
+  <Association Name="FK_MasterServices_Services">
     <End Role="Services" Type="Self.Services" Multiplicity="1" />
     <End Role="MasterServices" Type="Self.MasterServices" Multiplicity="*" />
     <ReferentialConstraint>
@@ -166,7 +154,19 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__OrderItem__Order__7C4F7684">
+  <Association Name="FK_MasterServices_Users">
+    <End Role="Users" Type="Self.Users" Multiplicity="1" />
+    <End Role="MasterServices" Type="Self.MasterServices" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Users">
+        <PropertyRef Name="UserId" />
+      </Principal>
+      <Dependent Role="MasterServices">
+        <PropertyRef Name="MasterId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_OrderItems_Orders">
     <End Role="Orders" Type="Self.Orders" Multiplicity="1" />
     <End Role="OrderItems" Type="Self.OrderItems" Multiplicity="*" />
     <ReferentialConstraint>
@@ -178,7 +178,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__OrderItem__Produ__7D439ABD">
+  <Association Name="FK_OrderItems_Products">
     <End Role="Products" Type="Self.Products" Multiplicity="1" />
     <End Role="OrderItems" Type="Self.OrderItems" Multiplicity="*" />
     <ReferentialConstraint>
@@ -190,7 +190,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__Orders__ClientId__778AC167">
+  <Association Name="FK_Orders_Users">
     <End Role="Users" Type="Self.Users" Multiplicity="1" />
     <End Role="Orders" Type="Self.Orders" Multiplicity="*" />
     <ReferentialConstraint>
@@ -202,7 +202,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__Products__Manufa__60A75C0F">
+  <Association Name="FK_Products_Manufacturers">
     <End Role="Manufacturers" Type="Self.Manufacturers" Multiplicity="1" />
     <End Role="Products" Type="Self.Products" Multiplicity="*" />
     <ReferentialConstraint>
@@ -214,7 +214,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__Products__Produc__619B8048">
+  <Association Name="FK_Products_ProductTypes">
     <End Role="ProductTypes" Type="Self.ProductTypes" Multiplicity="1" />
     <End Role="Products" Type="Self.Products" Multiplicity="*" />
     <ReferentialConstraint>
@@ -226,7 +226,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__Reviews__Product__68487DD7">
+  <Association Name="FK_Reviews_Products">
     <End Role="Products" Type="Self.Products" Multiplicity="1" />
     <End Role="Reviews" Type="Self.Reviews" Multiplicity="*" />
     <ReferentialConstraint>
@@ -238,7 +238,7 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__Reviews__UserId__693CA210">
+  <Association Name="FK_Reviews_Users">
     <End Role="Users" Type="Self.Users" Multiplicity="1" />
     <End Role="Reviews" Type="Self.Reviews" Multiplicity="*" />
     <ReferentialConstraint>
@@ -261,51 +261,51 @@
     <EntitySet Name="Reviews" EntityType="Self.Reviews" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="Services" EntityType="Self.Services" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
-    <AssociationSet Name="FK__Appointme__Clien__6EF57B66" Association="Self.FK__Appointme__Clien__6EF57B66">
+    <AssociationSet Name="FK_Appointments_Client" Association="Self.FK_Appointments_Client">
       <End Role="Users" EntitySet="Users" />
       <End Role="Appointments" EntitySet="Appointments" />
     </AssociationSet>
-    <AssociationSet Name="FK__Appointme__Maste__6FE99F9F" Association="Self.FK__Appointme__Maste__6FE99F9F">
+    <AssociationSet Name="FK_Appointments_Master" Association="Self.FK_Appointments_Master">
       <End Role="Users" EntitySet="Users" />
       <End Role="Appointments" EntitySet="Appointments" />
     </AssociationSet>
-    <AssociationSet Name="FK__Appointme__Servi__70DDC3D8" Association="Self.FK__Appointme__Servi__70DDC3D8">
+    <AssociationSet Name="FK_Appointments_Service" Association="Self.FK_Appointments_Service">
       <End Role="Services" EntitySet="Services" />
       <End Role="Appointments" EntitySet="Appointments" />
     </AssociationSet>
-    <AssociationSet Name="FK__MasterSer__Maste__5AEE82B9" Association="Self.FK__MasterSer__Maste__5AEE82B9">
-      <End Role="Users" EntitySet="Users" />
-      <End Role="MasterServices" EntitySet="MasterServices" />
-    </AssociationSet>
-    <AssociationSet Name="FK__MasterSer__Servi__5BE2A6F2" Association="Self.FK__MasterSer__Servi__5BE2A6F2">
+    <AssociationSet Name="FK_MasterServices_Services" Association="Self.FK_MasterServices_Services">
       <End Role="Services" EntitySet="Services" />
       <End Role="MasterServices" EntitySet="MasterServices" />
     </AssociationSet>
-    <AssociationSet Name="FK__OrderItem__Order__7C4F7684" Association="Self.FK__OrderItem__Order__7C4F7684">
+    <AssociationSet Name="FK_MasterServices_Users" Association="Self.FK_MasterServices_Users">
+      <End Role="Users" EntitySet="Users" />
+      <End Role="MasterServices" EntitySet="MasterServices" />
+    </AssociationSet>
+    <AssociationSet Name="FK_OrderItems_Orders" Association="Self.FK_OrderItems_Orders">
       <End Role="Orders" EntitySet="Orders" />
       <End Role="OrderItems" EntitySet="OrderItems" />
     </AssociationSet>
-    <AssociationSet Name="FK__OrderItem__Produ__7D439ABD" Association="Self.FK__OrderItem__Produ__7D439ABD">
+    <AssociationSet Name="FK_OrderItems_Products" Association="Self.FK_OrderItems_Products">
       <End Role="Products" EntitySet="Products" />
       <End Role="OrderItems" EntitySet="OrderItems" />
     </AssociationSet>
-    <AssociationSet Name="FK__Orders__ClientId__778AC167" Association="Self.FK__Orders__ClientId__778AC167">
+    <AssociationSet Name="FK_Orders_Users" Association="Self.FK_Orders_Users">
       <End Role="Users" EntitySet="Users" />
       <End Role="Orders" EntitySet="Orders" />
     </AssociationSet>
-    <AssociationSet Name="FK__Products__Manufa__60A75C0F" Association="Self.FK__Products__Manufa__60A75C0F">
+    <AssociationSet Name="FK_Products_Manufacturers" Association="Self.FK_Products_Manufacturers">
       <End Role="Manufacturers" EntitySet="Manufacturers" />
       <End Role="Products" EntitySet="Products" />
     </AssociationSet>
-    <AssociationSet Name="FK__Products__Produc__619B8048" Association="Self.FK__Products__Produc__619B8048">
+    <AssociationSet Name="FK_Products_ProductTypes" Association="Self.FK_Products_ProductTypes">
       <End Role="ProductTypes" EntitySet="ProductTypes" />
       <End Role="Products" EntitySet="Products" />
     </AssociationSet>
-    <AssociationSet Name="FK__Reviews__Product__68487DD7" Association="Self.FK__Reviews__Product__68487DD7">
+    <AssociationSet Name="FK_Reviews_Products" Association="Self.FK_Reviews_Products">
       <End Role="Products" EntitySet="Products" />
       <End Role="Reviews" EntitySet="Reviews" />
     </AssociationSet>
-    <AssociationSet Name="FK__Reviews__UserId__693CA210" Association="Self.FK__Reviews__UserId__693CA210">
+    <AssociationSet Name="FK_Reviews_Users" Association="Self.FK_Reviews_Users">
       <End Role="Users" EntitySet="Users" />
       <End Role="Reviews" EntitySet="Reviews" />
     </AssociationSet>
