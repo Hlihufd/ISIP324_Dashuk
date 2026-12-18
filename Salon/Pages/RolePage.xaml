@@ -1,0 +1,61 @@
+﻿<Page x:Class="CosmoLozha.Pages.RolePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{StaticResource PageBackground}">
+
+    <Grid Margin="30">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="RoleTitle"
+                   FontSize="30"
+                   FontWeight="Bold"
+                   Foreground="{StaticResource MainGreen}"
+                   HorizontalAlignment="Center"/>
+
+        <Border Grid.Row="1"
+                Background="White"
+                CornerRadius="10"
+                Padding="30"
+                Margin="20">
+
+            <StackPanel VerticalAlignment="Center">
+
+                <TextBlock x:Name="UserNameText"
+                           FontSize="23"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource MainGreen}"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,20"/>
+
+                <TextBlock x:Name="InfoText"
+                           FontSize="17"
+                           Foreground="{StaticResource TextColor}"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"/>
+
+            </StackPanel>
+
+        </Border>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center">
+
+            <Button Content="Назад"
+                    Width="120"
+                    Click="Back_Click"/>
+
+            <Button Content="Выйти"
+                    Width="120"
+                    Click="Logout_Click"/>
+
+        </StackPanel>
+
+    </Grid>
+
+</Page>

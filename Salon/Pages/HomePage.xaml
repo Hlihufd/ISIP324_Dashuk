@@ -1,0 +1,84 @@
+﻿<Page x:Class="CosmoLozha.Pages.HomePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{StaticResource PageBackground}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <Border Grid.Row="0"
+                Background="{StaticResource MainGreen}"
+                Padding="20">
+
+            <DockPanel>
+
+                <TextBlock Text="Космическая ложа"
+                           Foreground="White"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"/>
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            DockPanel.Dock="Right">
+
+                    <Button x:Name="LoginButton"
+                            Content="Войти"
+                            Click="Login_Click"/>
+
+                    <Button x:Name="AccountButton"
+                            Content="Аккаунт"
+                            Visibility="Collapsed"
+                            Click="Account_Click"/>
+
+                    <Button x:Name="LogoutButton"
+                            Content="Выйти"
+                            Visibility="Collapsed"
+                            Click="Logout_Click"/>
+
+                </StackPanel>
+
+            </DockPanel>
+        </Border>
+
+        <!-- Основная область -->
+        <StackPanel Grid.Row="1"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Width="500">
+
+            <TextBlock Text="Добро пожаловать!"
+                       FontSize="34"
+                       FontWeight="Bold"
+                       Foreground="{StaticResource MainGreen}"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,15"/>
+
+            <TextBlock Text="Салон красоты и магазин косметики"
+                       FontSize="19"
+                       Foreground="{StaticResource TextColor}"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,25"/>
+
+            <TextBlock x:Name="WelcomeText"
+                       FontSize="17"
+                       Foreground="{StaticResource MainGreen}"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,15"/>
+
+            <Button Content="Перейти в каталог товаров"
+                    Height="50"
+                    Click="Products_Click"/>
+
+            <Button Content="Записаться на услугу"
+                    Height="50"
+                    Click="Login_Click"/>
+
+        </StackPanel>
+    </Grid>
+
+</Page>

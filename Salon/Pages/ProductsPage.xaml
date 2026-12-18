@@ -1,0 +1,35 @@
+﻿<Page x:Class="CosmoLozha.Pages.ProductsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{StaticResource PageBackground}">
+
+    <Grid Margin="25">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Каталог косметики"
+                   FontSize="30"
+                   FontWeight="Bold"
+                   Foreground="{StaticResource MainGreen}"
+                   HorizontalAlignment="Center"/>
+
+        <TextBlock Grid.Row="1"
+                   Text="Каталог товаров будет добавлен на следующем этапе."
+                   FontSize="18"
+                   Foreground="{StaticResource TextColor}"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"/>
+
+        <Button Grid.Row="2"
+                Content="Назад"
+                Width="150"
+                HorizontalAlignment="Center"
+                Click="Back_Click"/>
+
+    </Grid>
+
+</Page>

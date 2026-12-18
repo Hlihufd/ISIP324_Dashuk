@@ -1,0 +1,43 @@
+﻿<Page x:Class="CosmoLozha.Pages.LoginPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{StaticResource PageBackground}">
+
+    <Grid>
+        <StackPanel Width="400"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center">
+
+            <TextBlock Text="Авторизация"
+                       FontSize="30"
+                       FontWeight="Bold"
+                       Foreground="{StaticResource MainGreen}"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,20"/>
+
+            <TextBlock Text="Логин"/>
+            <TextBox x:Name="LoginBox"/>
+
+            <TextBlock Text="Пароль"/>
+            <PasswordBox x:Name="PasswordBox"
+                         FontSize="15"
+                         Padding="8"
+                         Margin="5"/>
+
+            <TextBlock x:Name="ErrorText"
+                       Foreground="Red"
+                       TextWrapping="Wrap"
+                       Margin="5"/>
+
+            <Button Content="Войти"
+                    Height="45"
+                    Click="Login_Click"/>
+
+            <Button Content="Назад"
+                    Background="{StaticResource AccentGreen}"
+                    Click="Back_Click"/>
+
+        </StackPanel>
+    </Grid>
+
+</Page>
