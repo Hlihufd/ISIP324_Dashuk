@@ -4,40 +4,61 @@
       Background="{StaticResource PageBackground}">
 
     <Grid>
-        <StackPanel Width="400"
-                    VerticalAlignment="Center"
-                    HorizontalAlignment="Center">
+        <Border Width="400"
+                Background="White"
+                CornerRadius="10"
+                Padding="25"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
 
-            <TextBlock Text="Авторизация"
-                       FontSize="30"
-                       FontWeight="Bold"
-                       Foreground="{StaticResource MainGreen}"
-                       HorizontalAlignment="Center"
-                       Margin="0,0,0,20"/>
+            <StackPanel>
+                <TextBlock Text="Авторизация"
+                           FontSize="30"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource MainGreen}"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,20"/>
 
-            <TextBlock Text="Логин"/>
-            <TextBox x:Name="LoginBox"/>
+                <TextBlock Text="Логин"
+                           FontWeight="Bold"
+                           Margin="5,5,5,2"/>
 
-            <TextBlock Text="Пароль"/>
-            <PasswordBox x:Name="PasswordBox"
-                         FontSize="15"
-                         Padding="8"
-                         Margin="5"/>
+                <TextBox x:Name="LoginBox"
+                         Height="38"
+                         MaxLength="50"/>
 
-            <TextBlock x:Name="ErrorText"
-                       Foreground="Red"
-                       TextWrapping="Wrap"
-                       Margin="5"/>
+                <TextBlock Text="Пароль"
+                           FontWeight="Bold"
+                           Margin="5,10,5,2"/>
 
-            <Button Content="Войти"
-                    Height="45"
-                    Click="Login_Click"/>
+                <PasswordBox x:Name="PasswordBox"
+                             FontSize="15"
+                             Padding="8"
+                             Height="38"
+                             Margin="5"/>
 
-            <Button Content="Назад"
-                    Background="{StaticResource AccentGreen}"
-                    Click="Back_Click"/>
+                <TextBlock x:Name="ErrorText"
+                           Foreground="Red"
+                           TextWrapping="Wrap"
+                           Margin="5,10"/>
 
-        </StackPanel>
+                <Button Content="Войти"
+                        Height="43"
+                        Click="Login_Click"/>
+
+                <TextBlock Text="Ещё нет аккаунта?"
+                           HorizontalAlignment="Center"
+                           Margin="5,15,5,0"/>
+
+                <Button Content="Зарегистрироваться"
+                        Height="40"
+                        Background="{StaticResource AccentGreen}"
+                        Click="Register_Click"/>
+
+                <Button Content="Назад"
+                        Height="38"
+                        Click="Back_Click"/>
+            </StackPanel>
+        </Border>
     </Grid>
-
 </Page>

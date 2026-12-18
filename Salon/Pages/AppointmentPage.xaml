@@ -2,26 +2,72 @@
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       Background="{StaticResource PageBackground}">
+
     <ScrollViewer>
         <StackPanel Margin="25">
-            <TextBlock Text="Запись на услугу" FontSize="26" FontWeight="Bold" Foreground="{StaticResource MainGreen}"/>
+
+            <TextBlock Text="Запись на услугу"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="{StaticResource MainGreen}"/>
+
             <TextBlock Text="Услуга" Margin="0,12,0,2"/>
-            <ComboBox x:Name="ServiceBox" DisplayMemberPath="Name" SelectionChanged="ServiceBox_SelectionChanged"/>
+
+            <ComboBox x:Name="ServiceBox"
+                      SelectionChanged="ServiceBox_SelectionChanged">
+
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+
+                            <TextBlock Text="{Binding Name}"/>
+
+                            <TextBlock Text=" — "/>
+
+                            <TextBlock Text="{Binding Price,
+                                StringFormat='{}{0:N0} ₽'}"/>
+
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+
+            </ComboBox>
+
             <TextBlock Text="Мастер" Margin="0,12,0,2"/>
-            <ComboBox x:Name="MasterBox" DisplayMemberPath="FullName"/>
+
+            <ComboBox x:Name="MasterBox"
+                      DisplayMemberPath="FullName"/>
+
             <TextBlock Text="Дата" Margin="0,12,0,2"/>
-            <DatePicker x:Name="DateBox" SelectedDateChanged="DateBox_SelectedDateChanged"/>
+
+            <DatePicker x:Name="DateBox"
+                        SelectedDateChanged="DateBox_SelectedDateChanged"/>
+
             <TextBlock Text="Доступное время" Margin="0,12,0,2"/>
+
             <ComboBox x:Name="TimeBox"/>
+
             <TextBlock Text="Способ оплаты" Margin="0,12,0,2"/>
+
             <ComboBox x:Name="PaymentBox">
                 <ComboBoxItem Content="Наличные"/>
                 <ComboBoxItem Content="Картой"/>
             </ComboBox>
+
             <TextBlock Text="Комментарий" Margin="0,12,0,2"/>
-            <TextBox x:Name="CommentBox" Height="70" AcceptsReturn="True" TextWrapping="Wrap"/>
-            <Button Content="Записаться" Click="Book_Click"/>
-            <Button Content="Назад" Click="Back_Click"/>
+
+            <TextBox x:Name="CommentBox"
+                     Height="70"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"/>
+
+            <Button Content="Записаться"
+                    Margin="0,15,0,5"
+                    Click="Book_Click"/>
+
+            <Button Content="Назад"
+                    Click="Back_Click"/>
+
         </StackPanel>
     </ScrollViewer>
 </Page>

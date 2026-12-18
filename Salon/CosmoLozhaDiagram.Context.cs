@@ -13,10 +13,10 @@ namespace Salon
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class CosmoLozhaEntities3 : DbContext
+    public partial class CosmoLozhaEntities : DbContext
     {
-        public CosmoLozhaEntities3()
-            : base("name=CosmoLozhaEntities3")
+        public CosmoLozhaEntities()
+            : base("name=CosmoLozhaEntities")
         {
         }
     

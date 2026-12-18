@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("cosmolozhamodel.context.tt")]
-[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("cosmolozhamodel.tt")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("cosmolozhadiagram.context.tt")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("cosmolozhadiagram.tt")]
 
 

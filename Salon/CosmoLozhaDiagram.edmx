@@ -564,7 +564,7 @@
           <End Role="Services" Type="Self.Services" Multiplicity="*" />
           <End Role="Users" Type="Self.Users" Multiplicity="*" />
         </Association>
-        <EntityContainer Name="CosmoLozhaEntities3" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="CosmoLozhaEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Appointments" EntityType="Self.Appointments" />
           <EntitySet Name="Manufacturers" EntityType="Self.Manufacturers" />
           <EntitySet Name="OrderItems" EntityType="Self.OrderItems" />
@@ -624,7 +624,7 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="Хранилище CosmoLozhaModelContainer" CdmEntityContainer="CosmoLozhaEntities3">
+        <EntityContainerMapping StorageEntityContainer="Хранилище CosmoLozhaModelContainer" CdmEntityContainer="CosmoLozhaEntities">
           <EntitySetMapping Name="Appointments">
             <EntityTypeMapping TypeName="CosmoLozhaModel.Appointments">
               <MappingFragment StoreEntitySet="Appointments">

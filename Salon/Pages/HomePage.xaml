@@ -9,47 +9,53 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Верхняя панель -->
         <Border Grid.Row="0"
                 Background="{StaticResource MainGreen}"
-                Padding="20">
+                Padding="15">
 
             <DockPanel>
-
-                <TextBlock Text="Космическая рожа"
+                <TextBlock Text="Космическая ложа"
                            Foreground="White"
-                           FontSize="26"
+                           FontSize="25"
                            FontWeight="Bold"
                            VerticalAlignment="Center"/>
 
                 <StackPanel Orientation="Horizontal"
-                            HorizontalAlignment="Right"
                             DockPanel.Dock="Right">
 
                     <Button x:Name="LoginButton"
                             Content="Войти"
+                            Padding="12,7"
+                            Margin="4"
                             Click="Login_Click"/>
+
+                    <Button x:Name="RegisterButton"
+                            Content="Регистрация"
+                            Padding="12,7"
+                            Margin="4"
+                            Click="Register_Click"/>
 
                     <Button x:Name="AccountButton"
                             Content="Аккаунт"
+                            Padding="12,7"
+                            Margin="4"
                             Visibility="Collapsed"
                             Click="Account_Click"/>
 
                     <Button x:Name="LogoutButton"
                             Content="Выйти"
+                            Padding="12,7"
+                            Margin="4"
                             Visibility="Collapsed"
                             Click="Logout_Click"/>
-
                 </StackPanel>
-
             </DockPanel>
         </Border>
 
-        <!-- Основная область -->
         <StackPanel Grid.Row="1"
+                    Width="500"
                     HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    Width="500">
+                    VerticalAlignment="Center">
 
             <TextBlock Text="Добро пожаловать!"
                        FontSize="34"
@@ -59,26 +65,26 @@
                        Margin="0,0,0,15"/>
 
             <TextBlock Text="Салон красоты и магазин косметики"
-                       FontSize="19"
+                       FontSize="18"
                        Foreground="{StaticResource TextColor}"
                        HorizontalAlignment="Center"
-                       Margin="0,0,0,25"/>
+                       Margin="0,0,0,20"/>
 
             <TextBlock x:Name="WelcomeText"
                        FontSize="17"
                        Foreground="{StaticResource MainGreen}"
                        HorizontalAlignment="Center"
-                       Margin="0,0,0,15"/>
+                       Margin="0,0,0,20"/>
 
-            <Button Content="Перейти в каталог товаров"
-                    Height="50"
+            <Button Content="Открыть каталог товаров"
+                    Height="48"
+                    Margin="5"
                     Click="Products_Click"/>
 
             <Button Content="Записаться на услугу"
-                    Height="50"
-                    Click="Login_Click"/>
-
+                    Height="48"
+                    Margin="5"
+                    Click="Appointment_Click"/>
         </StackPanel>
     </Grid>
-
 </Page>

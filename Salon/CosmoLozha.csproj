@@ -63,33 +63,33 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Appointments.cs">
-      <DependentUpon>CosmoLozhaModel.tt</DependentUpon>
+      <DependentUpon>CosmoLozhaDiagram.tt</DependentUpon>
     </Compile>
     <Compile Include="Cart.cs" />
-    <Compile Include="CosmoLozhaModel.Context.cs">
+    <Compile Include="CosmoLozhaDiagram.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>CosmoLozhaModel.Context.tt</DependentUpon>
+      <DependentUpon>CosmoLozhaDiagram.Context.tt</DependentUpon>
     </Compile>
-    <Compile Include="CosmoLozhaModel.cs">
+    <Compile Include="CosmoLozhaDiagram.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>CosmoLozhaModel.tt</DependentUpon>
+      <DependentUpon>CosmoLozhaDiagram.tt</DependentUpon>
     </Compile>
-    <Compile Include="CosmoLozhaModel.Designer.cs">
+    <Compile Include="CosmoLozhaDiagram.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>CosmoLozhaModel.edmx</DependentUpon>
+      <DependentUpon>CosmoLozhaDiagram.edmx</DependentUpon>
     </Compile>
     <Compile Include="DB.cs" />
     <Compile Include="Manufacturers.cs">
-      <DependentUpon>CosmoLozhaModel.tt</DependentUpon>
+      <DependentUpon>CosmoLozhaDiagram.tt</DependentUpon>
     </Compile>
     <Compile Include="OrderItems.cs">
-      <DependentUpon>CosmoLozhaModel.tt</DependentUpon>
+      <DependentUpon>CosmoLozhaDiagram.tt</DependentUpon>
     </Compile>
     <Compile Include="Orders.cs">
-      <DependentUpon>CosmoLozhaModel.tt</DependentUpon>
+      <DependentUpon>CosmoLozhaDiagram.tt</DependentUpon>
     </Compile>
     <Compile Include="Pages\AdminPage.xaml.cs">
       <DependentUpon>AdminPage.xaml</DependentUpon>
@@ -132,20 +132,20 @@
     </Compile>
     <Compile Include="PasswordHelper.cs" />
     <Compile Include="Products.cs">
-      <DependentUpon>CosmoLozhaModel.tt</DependentUpon>
+      <DependentUpon>CosmoLozhaDiagram.tt</DependentUpon>
     </Compile>
     <Compile Include="ProductTypes.cs">
-      <DependentUpon>CosmoLozhaModel.tt</DependentUpon>
+      <DependentUpon>CosmoLozhaDiagram.tt</DependentUpon>
     </Compile>
     <Compile Include="Reviews.cs">
-      <DependentUpon>CosmoLozhaModel.tt</DependentUpon>
+      <DependentUpon>CosmoLozhaDiagram.tt</DependentUpon>
     </Compile>
     <Compile Include="Services.cs">
-      <DependentUpon>CosmoLozhaModel.tt</DependentUpon>
+      <DependentUpon>CosmoLozhaDiagram.tt</DependentUpon>
     </Compile>
     <Compile Include="Session.cs" />
     <Compile Include="Users.cs">
-      <DependentUpon>CosmoLozhaModel.tt</DependentUpon>
+      <DependentUpon>CosmoLozhaDiagram.tt</DependentUpon>
     </Compile>
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -230,12 +230,12 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EntityDeploy Include="CosmoLozhaModel.edmx">
+    <EntityDeploy Include="CosmoLozhaDiagram.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>CosmoLozhaModel.Designer.cs</LastGenOutput>
+      <LastGenOutput>CosmoLozhaDiagram.Designer.cs</LastGenOutput>
     </EntityDeploy>
-    <None Include="CosmoLozhaModel.edmx.diagram">
-      <DependentUpon>CosmoLozhaModel.edmx</DependentUpon>
+    <None Include="CosmoLozhaDiagram.edmx.diagram">
+      <DependentUpon>CosmoLozhaDiagram.edmx</DependentUpon>
     </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
@@ -250,15 +250,15 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="CosmoLozhaModel.Context.tt">
+    <Content Include="CosmoLozhaDiagram.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>CosmoLozhaModel.edmx</DependentUpon>
-      <LastGenOutput>CosmoLozhaModel.Context.cs</LastGenOutput>
+      <DependentUpon>CosmoLozhaDiagram.edmx</DependentUpon>
+      <LastGenOutput>CosmoLozhaDiagram.Context.cs</LastGenOutput>
     </Content>
-    <Content Include="CosmoLozhaModel.tt">
+    <Content Include="CosmoLozhaDiagram.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>CosmoLozhaModel.edmx</DependentUpon>
-      <LastGenOutput>CosmoLozhaModel.cs</LastGenOutput>
+      <DependentUpon>CosmoLozhaDiagram.edmx</DependentUpon>
+      <LastGenOutput>CosmoLozhaDiagram.cs</LastGenOutput>
     </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

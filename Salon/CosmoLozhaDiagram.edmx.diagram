@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="d0970fccc7074f82adb213834a84f762" Name="Diagram1">
+      <Diagram DiagramId="f667e5231f6d440fbc1388ce52c9281b" Name="Diagram1">
         <EntityTypeShape EntityType="CosmoLozhaModel.Appointments" Width="1.5" PointX="5.25" PointY="5.125" IsExpanded="true" />
         <EntityTypeShape EntityType="CosmoLozhaModel.Manufacturers" Width="1.5" PointX="3" PointY="16.75" IsExpanded="true" />
         <EntityTypeShape EntityType="CosmoLozhaModel.OrderItems" Width="1.5" PointX="7.5" PointY="9.625" IsExpanded="true" />

@@ -14,12 +14,16 @@ namespace CosmoLozha.Pages
 
         private void UpdatePage()
         {
-            if (Session.CurrentUser != null)
+            bool loggedIn = Session.CurrentUser != null;
+
+            if (loggedIn)
             {
-                WelcomeText.Text = "Здравствуйте, " +
-                                   Session.CurrentUser.FullName;
+                WelcomeText.Text =
+                    "Здравствуйте, " + Session.CurrentUser.FullName;
 
                 LoginButton.Visibility = Visibility.Collapsed;
+                RegisterButton.Visibility = Visibility.Collapsed;
+
                 AccountButton.Visibility = Visibility.Visible;
                 LogoutButton.Visibility = Visibility.Visible;
             }
@@ -28,6 +32,8 @@ namespace CosmoLozha.Pages
                 WelcomeText.Text = "";
 
                 LoginButton.Visibility = Visibility.Visible;
+                RegisterButton.Visibility = Visibility.Visible;
+
                 AccountButton.Visibility = Visibility.Collapsed;
                 LogoutButton.Visibility = Visibility.Collapsed;
             }
@@ -38,9 +44,33 @@ namespace CosmoLozha.Pages
             NavigationService.Navigate(new LoginPage());
         }
 
+        private void Register_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new RegisterPage());
+        }
+
         private void Products_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new ProductsPage());
+        }
+
+        private void Appointment_Click(object sender, RoutedEventArgs e)
+        {
+            if (Session.CurrentUser == null)
+            {
+                MessageBox.Show("Сначала войдите в аккаунт.");
+                NavigationService.Navigate(new LoginPage());
+                return;
+            }
+
+            if (Session.CurrentUser.Role != "Клиент")
+            {
+                MessageBox.Show(
+                    "Записываться на услуги может только клиент.");
+                return;
+            }
+
+            NavigationService.Navigate(new AppointmentPage());
         }
 
         private void Account_Click(object sender, RoutedEventArgs e)

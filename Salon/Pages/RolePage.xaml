@@ -36,10 +36,29 @@
                            FontSize="17"
                            Foreground="{StaticResource TextColor}"
                            TextWrapping="Wrap"
-                           TextAlignment="Center"/>
+                           TextAlignment="Center"
+                           Margin="0,0,0,25"/>
+
+                <Button Content="Открыть личный кабинет"
+                        Height="45"
+                        Margin="5"
+                        Click="OpenCabinet_Click"/>
+
+                <Button x:Name="AppointmentButton"
+                        Content="Записаться на услугу"
+                        Height="42"
+                        Margin="5"
+                        Visibility="Collapsed"
+                        Click="Appointment_Click"/>
+
+                <Button x:Name="ProductsButton"
+                        Content="Открыть каталог"
+                        Height="42"
+                        Margin="5"
+                        Visibility="Collapsed"
+                        Click="Products_Click"/>
 
             </StackPanel>
-
         </Border>
 
         <StackPanel Grid.Row="2"
@@ -48,15 +67,13 @@
 
             <Button Content="Назад"
                     Width="120"
+                    Margin="5"
                     Click="Back_Click"/>
 
             <Button Content="Выйти"
                     Width="120"
+                    Margin="5"
                     Click="Logout_Click"/>
-            
-
         </StackPanel>
-
     </Grid>
-
 </Page>

@@ -15,20 +15,23 @@ namespace CosmoLozha.Pages
 
         private void Register_Click(object sender, RoutedEventArgs e)
         {
+            ErrorText.Text = "";
+
             string name = NameBox.Text.Trim();
             string phone = PhoneBox.Text.Trim();
             string login = LoginBox.Text.Trim();
             string password = PasswordBox.Password;
 
-            if (name == "" || phone == "" || login == "" || password == "")
+            if (name == "" || phone == "" ||
+                login == "" || password == "")
             {
-                MessageBox.Show("Заполните все поля.");
+                ErrorText.Text = "Заполните все поля.";
                 return;
             }
 
             if (DB.Context.Users.Any(u => u.Login == login))
             {
-                MessageBox.Show("Такой логин уже существует.");
+                ErrorText.Text = "Этот логин уже занят.";
                 return;
             }
 
@@ -44,16 +47,23 @@ namespace CosmoLozha.Pages
 
             DB.Context.Users.Add(user);
             DB.Context.SaveChanges();
-            MessageBox.Show("Регистрация завершена. Теперь можно войти.");
+
+            MessageBox.Show("Регистрация завершена. Теперь войдите в аккаунт.");
+
             NavigationService.Navigate(new LoginPage());
         }
 
         private void Back_Click(object sender, RoutedEventArgs e)
         {
-            if (NavigationService != null && NavigationService.CanGoBack)
+            if (NavigationService != null &&
+                NavigationService.CanGoBack)
+            {
                 NavigationService.GoBack();
+            }
             else
+            {
                 NavigationService.Navigate(new HomePage());
+            }
         }
     }
 }

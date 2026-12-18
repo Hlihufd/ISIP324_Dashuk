@@ -4,6 +4,6 @@ namespace CosmoLozha
 {
     public class DB
     {
-        public static CosmoLozhaEntities3 Context = new CosmoLozhaEntities3();
+        public static CosmoLozhaEntities Context = new CosmoLozhaEntities();
     }
 }

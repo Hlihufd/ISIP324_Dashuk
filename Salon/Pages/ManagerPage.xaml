@@ -2,62 +2,123 @@
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       Background="{StaticResource PageBackground}">
+
     <DockPanel Margin="15">
         <StackPanel DockPanel.Dock="Top">
-            <TextBlock Text="Панель менеджера" FontSize="26" FontWeight="Bold" Foreground="{StaticResource MainGreen}"/>
-            <Button Content="Назад" Click="Back_Click"/>
+            <TextBlock Text="Панель менеджера"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="{StaticResource MainGreen}"/>
+
+            <Button Content="Назад"
+                    Click="Back_Click"/>
         </StackPanel>
+
         <TabControl>
             <TabItem Header="Записи">
                 <DockPanel>
-                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
-                        <Button Content="Отменить запись" Click="CancelAppointment_Click"/>
-                        <Button Content="Обновить" Click="Refresh_Click"/>
+                    <StackPanel DockPanel.Dock="Bottom"
+                                Orientation="Horizontal">
+                        <Button Content="Отменить запись"
+                                Click="CancelAppointment_Click"/>
+                        <Button Content="Обновить"
+                                Click="Refresh_Click"/>
                     </StackPanel>
-                    <DataGrid x:Name="AppointmentsGrid" AutoGenerateColumns="True" IsReadOnly="True"/>
+
+                    <DataGrid x:Name="AppointmentsGrid"
+                              AutoGenerateColumns="True"
+                              IsReadOnly="True"/>
                 </DockPanel>
             </TabItem>
+
             <TabItem Header="Заказы">
                 <DockPanel>
-                    <Button DockPanel.Dock="Bottom" Content="Отметить как выдан" Click="CompleteOrder_Click"/>
-                    <DataGrid x:Name="OrdersGrid" AutoGenerateColumns="True" IsReadOnly="True"/>
+                    <Button DockPanel.Dock="Bottom"
+                            Content="Отметить как выдан"
+                            Click="CompleteOrder_Click"/>
+
+                    <DataGrid x:Name="OrdersGrid"
+                              AutoGenerateColumns="True"
+                              IsReadOnly="True"/>
                 </DockPanel>
             </TabItem>
+
             <TabItem Header="Товары">
                 <DockPanel>
-                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
-                        <Button Content="Сменить активность" Click="ToggleProduct_Click"/>
-                        <Button Content="Изменить скидку" Click="Discount_Click"/>
+                    <StackPanel DockPanel.Dock="Bottom"
+                                Orientation="Horizontal"
+                                Margin="5">
+
+                        <Button Content="Сменить активность"
+                                Click="ToggleProduct_Click"
+                                Margin="3"/>
+
+                        <TextBox x:Name="DiscountBox"
+                                 Width="100"
+                                 Height="25"
+                                 VerticalContentAlignment="Center"
+                                 ToolTip="Скидка от 0 до 100"
+                                 Margin="3"/>
+
+                        <Button Content="Установить скидку"
+                                Click="Discount_Click"
+                                Margin="3"/>
                     </StackPanel>
-                    <DataGrid x:Name="ProductsGrid" AutoGenerateColumns="True" IsReadOnly="True"/>
+
+                    <DataGrid x:Name="ProductsGrid"
+                              AutoGenerateColumns="True"
+                              IsReadOnly="True"/>
                 </DockPanel>
             </TabItem>
+
             <TabItem Header="Производители">
                 <DockPanel>
-                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
-                        <TextBox x:Name="ManufacturerBox" Width="220"/>
-                        <Button Content="Добавить" Click="AddManufacturer_Click"/>
+                    <StackPanel DockPanel.Dock="Bottom"
+                                Orientation="Horizontal">
+                        <TextBox x:Name="ManufacturerBox"
+                                 Width="220"/>
+                        <Button Content="Добавить"
+                                Click="AddManufacturer_Click"/>
                     </StackPanel>
-                    <DataGrid x:Name="ManufacturersGrid" AutoGenerateColumns="True"/>
+
+                    <DataGrid x:Name="ManufacturersGrid"
+                              AutoGenerateColumns="True"/>
                 </DockPanel>
             </TabItem>
+
             <TabItem Header="Типы товаров">
                 <DockPanel>
-                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
-                        <TextBox x:Name="TypeBox" Width="220"/>
-                        <Button Content="Добавить" Click="AddType_Click"/>
+                    <StackPanel DockPanel.Dock="Bottom"
+                                Orientation="Horizontal">
+                        <TextBox x:Name="TypeBox"
+                                 Width="220"/>
+                        <Button Content="Добавить"
+                                Click="AddType_Click"/>
                     </StackPanel>
-                    <DataGrid x:Name="TypesGrid" AutoGenerateColumns="True"/>
+
+                    <DataGrid x:Name="TypesGrid"
+                              AutoGenerateColumns="True"/>
                 </DockPanel>
             </TabItem>
+
             <TabItem Header="Услуги">
                 <DockPanel>
-                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
-                        <TextBox x:Name="ServiceBox" Width="180"/>
-                        <TextBox x:Name="ServicePriceBox" Width="100"/>
-                        <Button Content="Добавить" Click="AddService_Click"/>
+                    <StackPanel DockPanel.Dock="Bottom"
+                                Orientation="Horizontal">
+                        <TextBox x:Name="ServiceBox"
+                                 Width="180"
+                                 ToolTip="Название услуги"/>
+
+                        <TextBox x:Name="ServicePriceBox"
+                                 Width="100"
+                                 ToolTip="Цена услуги"/>
+
+                        <Button Content="Добавить"
+                                Click="AddService_Click"/>
                     </StackPanel>
-                    <DataGrid x:Name="ServicesGrid" AutoGenerateColumns="True"/>
+
+                    <DataGrid x:Name="ServicesGrid"
+                              AutoGenerateColumns="True"/>
                 </DockPanel>
             </TabItem>
         </TabControl>

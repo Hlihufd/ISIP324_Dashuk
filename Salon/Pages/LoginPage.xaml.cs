@@ -25,7 +25,7 @@ namespace CosmoLozha.Pages
             if (string.IsNullOrWhiteSpace(login) ||
                 string.IsNullOrWhiteSpace(password))
             {
-                ErrorText.Text = "Заполните все поля";
+                ErrorText.Text = "Заполните все поля.";
                 return;
             }
 
@@ -35,13 +35,12 @@ namespace CosmoLozha.Pages
                     PasswordHelper.HashPassword(password);
 
                 var user = DB.Context.Users.FirstOrDefault(u =>
-                    u.Login == login &&
-                    u.IsActive);
+                    u.Login == login && u.IsActive);
 
                 if (user == null ||
                     user.PasswordHash != passwordHash)
                 {
-                    ErrorText.Text = "Неверный логин или пароль";
+                    ErrorText.Text = "Неверный логин или пароль.";
                     return;
                 }
 
@@ -60,12 +59,22 @@ namespace CosmoLozha.Pages
             }
         }
 
+        private void Register_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new RegisterPage());
+        }
+
         private void Back_Click(object sender, RoutedEventArgs e)
         {
-            if (NavigationService.CanGoBack)
+            if (NavigationService != null &&
+                NavigationService.CanGoBack)
+            {
                 NavigationService.GoBack();
+            }
             else
+            {
                 NavigationService.Navigate(new HomePage());
+            }
         }
     }
 }

@@ -4,17 +4,17 @@
 winexe
 C#
 .cs
-C:\Users\243470\source\repos\Hlihufd\ISIP324_Dashuk\Salon\obj\Debug\
+C:\Users\egorb\source\repos\Hlihufd\ISIP324_Dashuk\Salon\obj\Debug\
 Salon
 none
 false
 DEBUG;TRACE
-C:\Users\243470\source\repos\Hlihufd\ISIP324_Dashuk\Salon\App.xaml
+C:\Users\egorb\source\repos\Hlihufd\ISIP324_Dashuk\Salon\App.xaml
 141004253525
-2-220722723
-35-66751570
-18-11664821
+21517924131
+35321926734
+18-1420903556
 MainWindow.xaml;Pages\AdminPage.xaml;Pages\AppointmentPage.xaml;Pages\CartPage.xaml;Pages\CheckoutWindow.xaml;Pages\ClientAccountPage.xaml;Pages\HomePage.xaml;Pages\LoginPage.xaml;Pages\ManagerPage.xaml;Pages\MasterPage.xaml;Pages\ProductDetailsWindow.xaml;Pages\ProductsPage.xaml;Pages\RegisterPage.xaml;Pages\RolePage.xaml;
 
-True
+False
 
